@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>镇魔司 · 东海署｜0717 异常管控与档案卷宗平台</title>
+  <meta name="description" content="原创中式模拟恐怖《东海理工学院异常档案 · 第十七号坐标系》红头宣纸档案库（纯属艺术虚构）。" />
+  <link rel="icon" href="./assets/logo_zhenmosi_donghai.png" type="image/png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 顶部密级与时间校验眉栏 -->
+  <div class="doc-meta-strip">
+    <div class="strip-inner">
+      <div class="strip-left">
+        <span class="sec-stamp">绝密 ★ 0717</span>
+        <span class="shield-note" title="镇魔司东海署具备特级屏蔽规制，暂不受异常侵蚀，署徽永久蓝态锁定">
+          <i class="blue-dot"></i>屏蔽常驻有效 · 署徽蓝态锁定
+        </span>
+      </div>
+      <div class="strip-right mono-num">
+        <span>时钟 <strong id="liveClock">--:--:--</strong></span>
+        <span class="sep">/</span>
+        <span>距 06:30 校验 <strong id="countdown0630">--:--:--</strong></span>
+        <span class="sep hide-xs">/</span>
+        <span id="globalRingStatus" class="ring-status-text">内环节点 <strong id="headerNodeCount">16 / 16</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 红头宣纸署务报头 -->
+  <header class="red-masthead">
+    <div class="masthead-inner">
+      <div class="masthead-brand">
+        <img src="./assets/logo_zhenmosi_donghai.png" alt="镇魔司东海署署徽" class="bureau-emblem" />
+        <div class="masthead-titles">
+          <div class="masthead-kicker">东海市古岳溪盆地异常管控与水文归档总卷</div>
+          <h1>镇 魔 司 · 东 海 署</h1>
+          <p class="masthead-sub">内部保密编号 0717 专班存档 ｜ 东镇档归档基准 v3.11</p>
+        </div>
+      </div>
+      <div class="masthead-seal" aria-hidden="true">
+        <div class="seal-inner">
+          <span class="seal-top">镇魔司东海署</span>
+          <span class="seal-mid">★ 0717 ★</span>
+          <span class="seal-bot">绝密档案专用章</span>
+        </div>
+      </div>
+    </div>
+    <div class="red-double-rule" aria-hidden="true"></div>
+  </header>
+
+  <!-- 吸顶公文目录分栏导航（手机端单行顺滑横滑） -->
+  <nav class="ledger-nav" aria-label="卷宗总目导航">
+    <div class="nav-inner">
+      <button class="nav-tab active" data-tab="overview" type="button">
+        <span class="nav-num">壹</span>署务总览与编制
+      </button>
+      <button class="nav-tab" data-tab="dossiers" type="button">
+        <span class="nav-num">贰</span>已知异常卷宗
+        <span class="nav-count" id="dossierTotalBadge">12</span>
+      </button>
+      <button class="nav-tab" data-tab="topology" type="button">
+        <span class="nav-num">叁</span>内外双环态势图
+      </button>
+      <button class="nav-tab" data-tab="arsenal" type="button">
+        <span class="nav-num">肆</span>武装弹药与镇煞规制
+      </button>
+      <button class="nav-tab" data-tab="terminal" type="button">
+        <span class="nav-num">伍</span>绝密口令检索台
+        <span class="nav-count red" id="unlockedBadge">0/8</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 纯属虚构合规小字眉注 -->
+  <div class="fiction-bar">
+    <div class="fiction-inner">
+      <strong>【虚构声明】</strong>本站点为原创中式模拟恐怖系列《东海理工学院异常档案 · 第十七号坐标系》设定档案库，所涉机构、地名、人物、公文文号、装备代号及监控记录均纯属艺术虚构，与现实世界无任何关联。
+    </div>
+  </div>
+
+  <!-- 宣纸正卷主容器 -->
+  <main class="folio-page">
+    <!-- ==================== 壹：署务总览与编制 ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <article class="official-lead">
+        <div class="lead-doc-no">东镇常通〔2026〕第 001 号 ｜ 内部留存 · 严禁外传</div>
+        <h2 class="doc-h1">关于古岳溪盆地「内外双环」异常收容与全城稳控之常务简报</h2>
+        <p class="lead-para">
+          镇魔司东海署（内部保密序列编号 <strong>0717 绝密专班</strong>）源自旧制治水镇煞体系，现代并入国家最高保密序列，对外绝不挂牌，普通东海市民与绝大多数基层干警均不知晓其存在。自 <strong>1978 年</strong> 东海理工学院建校回填古「岳溪村」旧水库洼地、并在盆地外围同步修建 <strong>16 处市政古水闸</strong> 以来，本署持续担负明月湖深水空洞（代号：实体-17）之常态监测、电磁屏蔽、表里口径稳控与外溢清剿职责。
+        </p>
+
+        <!-- 无框线横排数据栏（替代 AI 风格 KPI 卡片） -->
+        <dl class="ledger-metrics">
+          <div>
+            <dt>已建档已知异常</dt>
+            <dd class="mono-num">12 <span>宗</span></dd>
+          </div>
+          <div>
+            <dt>内环电子收容阵</dt>
+            <dd class="mono-num">16 <span>建筑</span> / 31 <span>路</span></dd>
+          </div>
+          <div>
+            <dt>外环古水闸水网</dt>
+            <dd class="mono-num">16 <span>处枢纽</span></dd>
+          </div>
+          <div>
+            <dt>基准冷核与校验</dt>
+            <dd class="mono-num">4.1℃ · (558,456) · 06:30</dd>
+          </div>
+        </dl>
+
+        <div class="lead-links">
+          <button class="ink-btn primary" data-goto="dossiers" type="button">查阅全部 12 宗已知异常正卷</button>
+          <button class="ink-btn" data-goto="topology" type="button">调阅内外双环实测态势图</button>
+          <button class="ink-btn" data-goto="arsenal" type="button">检视轻重武装与空军序列清册</button>
+          <button class="ink-btn" data-goto="terminal" type="button">进入绝密口令检索台</button>
+        </div>
+      </article>
+
+      <!-- 一、控态四级评定与五类编目序列（宣纸栏表排布，非卡片墙） -->
+      <div class="folio-section">
+        <div class="sec-title-bar">
+          <h3>一、镇魔司原创编目规范：五类序列与控态四级</h3>
+          <span class="sec-ref">依据《东镇密字〔2008〕001 号》及东海署归档细则执行</span>
+        </div>
+
+        <div class="series-index-line">
+          <span><strong>东镇档·源</strong> 明月湖核心源头本体</span>
+          <span><strong>东镇档·脉</strong> 水脉管网与空间折叠外溢</span>
+          <span><strong>东镇档·症</strong> 干燥溺水等人体医学异象</span>
+          <span><strong>东镇档·讯</strong> 终端、导航与声呐电子寄生</span>
+          <span><strong>东镇档·民</strong> 市民日常终端零星渗溢切片</span>
+        </div>
+
+        <div class="grade-ledger">
+          <div class="grade-row g-jia">
+            <div class="grade-label-col">
+              <span class="seal-badge g-jia">蛰伏 · 甲</span>
+              <span class="mono-sub">LVL-I · 稳定锚定</span>
+            </div>
+            <p>处于内外双环 16 节点闭环与每日 06:30 自动校验稳定压制之内，仅于凌晨 02:00–04:00 低潮期呈局部信号漂移、镜面折射或无害回波，暂未突破物理封控边界。</p>
+          </div>
+          <div class="grade-row g-yi">
+            <div class="grade-label-col">
+              <span class="seal-badge g-yi">渗溢 · 乙</span>
+              <span class="mono-sub">LVL-II · 局部外溢</span>
+            </div>
+            <p>已沿地下排污暗渠、市政供水管网、校园仅步行薄弱缝隙或民用终端向外渗溢，须由 0717 轻火力特勤班组伪装市政/抢修单位秘密进场清剿、灌浆或收容。</p>
+          </div>
+          <div class="grade-row g-bing">
+            <div class="grade-label-col">
+              <span class="seal-badge g-bing">溃压 · 丙</span>
+              <span class="mono-sub">LVL-III · 一级响应</span>
+            </div>
+            <p>冷核规模突破市内轻火力处置上限，或直接威胁全城饮水、轨交干线与主城高架；须依《东海特情一级响应》协调驻军封控，必要时于无人郊区净空后呼叫空军精确打击。</p>
+          </div>
+          <div class="grade-row g-jue">
+            <div class="grade-label-col">
+              <span class="seal-badge g-jue">失锚 · 绝</span>
+              <span class="mono-sub">LVL-IV · 总阀告警</span>
+            </div>
+            <p>直接指向明月湖总阀门实体本体或 16 节点拓扑闭环被强行篡改（如断电编辑模式与 06:30 校验停摆隐患），系全署最高级别红线监测项目。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 二、组织编制名录（正式编制清单表，自然无框） -->
+      <div class="folio-section">
+        <div class="sec-title-bar">
+          <h3>二、镇魔司东海署下辖编制与军地协防序列</h3>
+          <span class="sec-ref">外勤骨干全员代号化匿名 · 上级总署建制与经费来源【权限受限 / 待核定】</span>
+        </div>
+        <div id="orgRoster" class="roster-list"></div>
+      </div>
+
+      <!-- 三、表里双轨公文口径对照表（经典三线表 + 手机端自动竖排） -->
+      <div class="folio-section">
+        <div class="sec-title-bar">
+          <h3>三、「市民零知情」表里双轨公文口径对照表</h3>
+          <span class="sec-ref">对外公开文书严禁出现“异常”“镇魔司”字眼</span>
+        </div>
+        <div class="ledger-table-wrap">
+          <table class="ledger-table responsive-table">
+            <thead>
+              <tr>
+                <th>涉案时间</th>
+                <th>公开表层发布机构与文号</th>
+                <th>对外公开解释口径</th>
+                <th>0717 绝密卷宗与实勘真相</th>
+              </tr>
+            </thead>
+            <tbody id="coverStoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 贰：已知异常卷宗（目录簿 ↔ 行内红头正卷直阅，去弹窗化） ==================== -->
+    <section id="tab-dossiers" class="tab-panel">
+      <!-- 视图 A：卷宗索引目录簿 -->
+      <div id="dossierListView">
+        <div class="sec-title-bar">
+          <h3>镇魔司东海署 · 已知异常卷宗总目</h3>
+          <span class="sec-ref">点击任意条目直接展开宣纸红头全卷，无需弹窗遮挡</span>
+        </div>
+
+        <div class="filter-strip">
+          <div class="search-line">
+            <label for="dossierSearch" class="search-lbl">卷宗检索</label>
+            <input id="dossierSearch" type="text" placeholder="检索卷宗号、地名、文号或关键词（如 558,456、泵站、岳溪、ZG-17）..." />
+            <button id="clearSearchBtn" class="text-link-btn" type="button" hidden>清空</button>
+          </div>
+
+          <div class="filter-row-group">
+            <div class="filter-line" id="seriesFilterGroup">
+              <span class="fl-name">序列</span>
+              <button class="f-tab active" data-series="ALL" type="button">全部</button>
+              <button class="f-tab" data-series="源" type="button">源 · 核心</button>
+              <button class="f-tab" data-series="脉" type="button">脉 · 水脉空间</button>
+              <button class="f-tab" data-series="症" type="button">症 · 医学异象</button>
+              <button class="f-tab" data-series="讯" type="button">讯 · 媒介信号</button>
+              <button class="f-tab" data-series="民" type="button">民 · 民用切片</button>
+            </div>
+            <div class="filter-line" id="gradeFilterGroup">
+              <span class="fl-name">控态</span>
+              <button class="f-tab active" data-grade="ALL" type="button">全部</button>
+              <button class="f-tab" data-grade="失锚·绝" type="button">失锚·绝</button>
+              <button class="f-tab" data-grade="溃压·丙" type="button">溃压·丙</button>
+              <button class="f-tab" data-grade="渗溢·乙" type="button">渗溢·乙</button>
+              <button class="f-tab" data-grade="蛰伏·甲" type="button">蛰伏·甲</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="dossierCountNote" class="registry-summary-line"></div>
+        <div id="dossierList" class="dossier-ledger-list"></div>
+      </div>
+
+      <!-- 视图 B：行内沉浸式红头宣纸正卷阅览页（非浮窗） -->
+      <article id="dossierDetailView" class="dossier-document" hidden>
+        <div class="doc-nav-bar">
+          <button id="btnBackToList" class="ink-btn" type="button">← 返回异常卷宗总目</button>
+          <div class="doc-nav-siblings">
+            <button id="btnPrevDossier" class="text-link-btn" type="button">上一卷</button>
+            <span class="sep">|</span>
+            <button id="btnNextDossier" class="text-link-btn" type="button">下一卷</button>
+          </div>
+        </div>
+        <div id="dossierDocContent"></div>
+      </article>
+    </section>
+
+    <!-- ==================== 叁：内外双环态势图 ==================== -->
+    <section id="tab-topology" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>东海理工内环 16+1 测绘坐标系 × 全市 16 处古水闸声纳网</h3>
+        <div class="ring-switch">
+          <button class="ring-tab active" data-ring="inner" type="button">内环：校园 16+1 实测图</button>
+          <button class="ring-tab" data-ring="outer" type="button">外环：全市 16 处古水闸</button>
+        </div>
+      </div>
+
+      <!-- 内环视图 -->
+      <div id="ring-inner" class="ring-view active">
+        <div class="map-header-strip">
+          <div class="crest-status-line">
+            <img id="campusCrestImg" src="./assets/logo_dhit_blue.png" alt="东海理工学院校徽" />
+            <div>
+              <div id="campusCrestTitle" class="crest-title">东海理工学院 · map.txt 实测拓扑校验</div>
+              <div id="campusCrestSub" class="crest-sub mono-num">登记节点：16（正常）｜ 基准坐标 DATUM (558,456)</div>
+            </div>
+          </div>
+          <div class="drift-actions">
+            <button id="btnToggleDrift" class="ink-btn danger" type="button">模拟 02:14 低潮漂移期</button>
+            <button id="btnReset0630" class="ink-btn primary" type="button">执行 06:30 强制校验</button>
+          </div>
+        </div>
+
+        <div class="topo-grid">
+          <div class="blueprint-column">
+            <figure class="blueprint-frame">
+              <canvas id="innerMapCanvas" width="1200" height="800"></canvas>
+              <figcaption class="blueprint-caption">
+                <span><i class="leg-dot normal"></i>常规建筑（16）</span>
+                <span><i class="leg-line foot"></i>仅步行薄弱缝隙</span>
+                <span><i class="leg-line blocked"></i>凌晨【施工封路】</span>
+                <span><i class="leg-dot anom"></i>02:14 浮现【岳泳馆】</span>
+              </figcaption>
+            </figure>
+
+            <!-- 路径推演控制栏 -->
+            <div class="route-ledger">
+              <div class="route-controls">
+                <label>起点 <select id="routeStart"></select></label>
+                <label>终点 <select id="routeEnd"></select></label>
+                <label>路径策略
+                  <select id="routeMode">
+                    <option value="walk">步行最短（含仅步行薄弱缝隙）</option>
+                    <option value="bike">骑行优先（避开木栈道/连廊/小道）</option>
+                  </select>
+                </label>
+                <button id="btnCalcRoute" class="ink-btn primary" type="button">运行 Dijkstra 推演</button>
+              </div>
+              <div id="routeResult" class="route-output">点选图中建筑或下方速查名录查看档案，亦可选择起终点推演最短路径。</div>
+            </div>
+
+            <!-- 手机端友好：16+1 建筑速查点选条 -->
+            <div class="quick-pick-block">
+              <div class="qp-label">建筑节点速查（点击定位实勘卡）：</div>
+              <div id="campusQuickList" class="quick-pick-list"></div>
+            </div>
+          </div>
+
+          <aside class="side-dossier-note" id="innerInspector">
+            <div class="side-kicker">内环节点实勘记录</div>
+            <h4 id="inspTitle">明月湖 / 第十七号坐标系</h4>
+            <div class="side-meta mono-num" id="inspMeta">坐标 (558, 456) · 深度 -12.0m</div>
+            <div id="inspBody" class="side-body"></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 外环视图 -->
+      <div id="ring-outer" class="ring-view">
+        <div class="map-header-strip">
+          <div class="crest-status-line">
+            <img src="./assets/logo_zhenmosi_donghai.png" alt="镇魔司东海署署徽" />
+            <div>
+              <div class="crest-title">镇魔司东海署 · 1978 全市十六处古水闸水文声纳监测</div>
+              <div class="crest-sub mono-num">源头总阀：明月湖 (558,456) → 外环 16 处排水枢纽（真方位角排布）</div>
+            </div>
+          </div>
+          <div class="sonar-legend-inline">
+            <span><i class="s-dot ok"></i>监测稳定</span>
+            <span><i class="s-dot warn"></i>共振/蓄能</span>
+            <span><i class="s-dot sealed"></i>已封渠/封池</span>
+            <span><i class="s-dot cleared"></i>空袭清除</span>
+          </div>
+        </div>
+
+        <div class="topo-grid">
+          <div class="blueprint-column">
+            <figure class="blueprint-frame">
+              <canvas id="outerSonarCanvas" width="1200" height="800"></canvas>
+            </figure>
+            <div class="quick-pick-block">
+              <div class="qp-label">1978 十六处古水闸快速检视：</div>
+              <div id="sluiceQuickList" class="quick-pick-list sluice-picks"></div>
+            </div>
+          </div>
+
+          <aside class="side-dossier-note" id="outerInspector">
+            <div class="side-kicker">外环古水闸监测详录</div>
+            <h4 id="sluiceTitle">07 号旧岳溪闸</h4>
+            <div class="side-meta mono-num" id="sluiceMeta">1978 同期修建 · 东海市古岳溪盆地外围</div>
+            <div id="sluiceBody" class="side-body"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 肆：制式军工、空军序列与镇煞装备清册 ==================== -->
+    <section id="tab-arsenal" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>镇魔司东海署 · 制式轻重武装、空军打击序列与特种镇煞弹药清册</h3>
+        <span class="sec-ref">现实军工物理逻辑 · 严禁玄幻法术 · 恪守城区与危化红线</span>
+      </div>
+
+      <blockquote class="official-redline">
+        <strong>【实战战术与城市安全铁律】</strong>
+        2008 年地铁 1 号线实测证实常规钢芯弹（<code>DBP87</code>）对大规模 <code>4.1℃</code> 低温冷核温升效能为 <strong>0%</strong>，须依托高纯工业朱砂（<code>HgS</code>）热解装药、<strong>微米级激光几何蚀刻阻波弹头</strong>或赤铜—钨合金复合弹芯实现物理破相与断谐。主城居民区、地铁干线与毗邻大型储油罐之东海港 14 号西闸<strong>严禁动用空军温压及大当量打击</strong>，重型空地火力仅限无人郊区 5km 净空后依《东海特情一级响应》战区联指链路授权调用。
+      </blockquote>
+
+      <!-- 分类快速锚点条 -->
+      <div class="arsenal-filter-bar" id="arsenalCatTabs">
+        <button class="f-tab active" data-acat="ALL" type="button">全部序列</button>
+        <button class="f-tab" data-acat="media" type="button">镇煞介质与蚀刻工艺</button>
+        <button class="f-tab" data-acat="light" type="button">轻武器与特种弹药</button>
+        <button class="f-tab" data-acat="heavy" type="button">重武器与工兵封控</button>
+        <button class="f-tab" data-acat="air" type="button">空军防区外与航空武器</button>
+      </div>
+
+      <div id="arsenalDocument"></div>
+    </section>
+
+    <!-- ==================== 伍：绝密口令检索台（宣纸台账检索样式，去 AI 暗黑终端套路） ==================== -->
+    <section id="tab-terminal" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>0717 机要卷宗口令检索与脱密残档显影台</h3>
+        <span class="sec-ref mono-num" id="termProgressText">已解封残档：0 / 8</span>
+      </div>
+
+      <div class="archive-query-desk">
+        <p class="desk-intro">
+          本机要索引台收录 1989—2016 年间散落于影像磁带、门禁清算库与战报附页的 <strong>8 份加密手稿与残录</strong>。请在下方检索栏输入对应工号、坐标、磁带编号或绝密文号以调取显影（本地自动记录进度）。
+        </p>
+
+        <div class="query-input-bar">
+          <label for="codeInput" class="query-prefix mono-num">检索口令</label>
+          <input id="codeInput" type="text" autocomplete="off" placeholder="输入检索口令（如：990417、558456 等）" />
+          <button id="btnDecrypt" class="ink-btn primary" type="button">核验并调档</button>
+        </div>
+
+        <div class="starter-clues">
+          <span class="clue-lbl">入门示例口令：</span>
+          <button type="button" class="clue-link mono-num" data-fill-code="990417">990417</button>
+          <span class="sep">、</span>
+          <button type="button" class="clue-link mono-num" data-fill-code="558456">558456</button>
+          <span class="clue-etc">等（其余 6 项请结合各期影像档案与本站卷宗自行发掘）</span>
+        </div>
+
+        <!-- 调档显影纸页区 -->
+        <div id="terminalOutput" class="decrypted-folio">
+          <div class="empty-folio-note">
+            <div class="mono-num">【索引联机 · 屏蔽层蓝态正常】</div>
+            <p>等待输入机要口令。核验通过后，对应脱密手稿或绝密战报附页将直接显影于此宣纸阅览区。</p>
+          </div>
+        </div>
+
+        <!-- 已解封残档台账 -->
+        <div class="vault-section">
+          <div class="vault-bar">
+            <h4>已解封残档台账</h4>
+            <button id="btnClearVault" class="text-link-btn danger-text" type="button">清空本地解封记录</button>
+          </div>
+          <div id="unlockedList" class="vault-ledger"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 宣纸文末落款页脚 -->
+  <footer class="folio-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="./assets/logo_zhenmosi_donghai.png" alt="镇魔司东海署" class="footer-emblem" />
+        <div>
+          <div class="footer-title">镇魔司 · 东海署（0717 绝密专班）异常卷宗归档平台</div>
+          <div class="footer-sub">原创模拟恐怖世界观《东海理工学院异常档案 · 第十七号坐标系》设定档案站 · 同步基准 v3.11</div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div>本站点内容纯属艺术虚构，与现实世界无任何关联。</div>
+        <div class="mono-num">PURE STATIC ARCHIVE · GITHUB PAGES READY</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
