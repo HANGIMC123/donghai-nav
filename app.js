@@ -555,7 +555,7 @@
 
     bodyEl.innerHTML = `
       <div class="side-note-block">
-        <strong>表层校园设定（map.txt 登记）</strong>
+        <strong>校园常规登记信息（map.txt 备案）</strong>
         <div>${escapeHtml(target.surface)}</div>
       </div>
       <div class="side-anom-note">
@@ -1442,7 +1442,7 @@
       out.innerHTML = `
         <div class="query-denied">
           <strong>【核验未通过】</strong>0717 机要索引库未命中口令「${escapeHtml(raw)}」。<br/>
-          请核对影像档案与本站卷宗中出现过的工号（如 <code>990417</code>）、基准坐标（如 <code>558456</code>）等线索后重试。
+          请核对本署归档卷宗与留存影像记录中之工号（如 <code>990417</code>）、基准坐标（如 <code>558456</code>）等索引码后重试。
         </div>`;
     }
   }
