@@ -2655,12 +2655,13 @@ body.lowtide-active .masthead-seal {
   }
   .ring-switch {
     width: 100%;
+    flex-wrap: wrap;
   }
   .ring-tab {
-    flex: 1;
+    flex: 1 1 auto;
     text-align: center;
-    font-size: 12.5px;
-    padding: 8px 6px;
+    font-size: 12px;
+    padding: 8px 8px;
   }
   .decrypted-folio {
     padding: 16px 14px;
@@ -2687,5 +2688,1067 @@ body.lowtide-active .masthead-seal {
   }
   .footer-right {
     text-align: left;
+  }
+}
+
+
+/* ==========================================================================
+   1999《智慧校园导航系统 v1.0》实机镜像（嵌入式 Win98 只读终端窗体）
+   严格限定于 #ring-mirror99 内部，保持外围红头宣纸档案站主视觉不被破坏
+   ========================================================================== */
+.w98-bezel {
+  background: #2b3033;
+  padding: 12px;
+  border: 2px solid #595248;
+  box-shadow: inset 0 0 0 2px #1a1e20, 0 4px 16px rgba(32, 24, 16, 0.16);
+  margin-bottom: 14px;
+}
+
+.w98-window {
+  position: relative;
+  background: #c0c0c0;
+  color: #111111;
+  font-family: "Microsoft YaHei", "SimSun", "Tahoma", sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+  overflow: hidden;
+}
+
+.w98-window.sync-roll {
+  animation: w98SyncRoll 0.55s ease-out;
+}
+
+@keyframes w98SyncRoll {
+  0% { filter: contrast(1.25) brightness(0.9); transform: translateY(0); }
+  25% { filter: contrast(1.45) saturate(0.7); transform: translateY(2px); }
+  55% { filter: contrast(1.15); transform: translateY(-1px); }
+  100% { filter: none; transform: translateY(0); }
+}
+
+/* 经典 Win98 标题栏 */
+.w98-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  user-select: none;
+}
+
+.w98-window.anomaly .w98-titlebar {
+  background: linear-gradient(90deg, #54070a 0%, #9b1b1f 100%);
+}
+
+.w98-title-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.w98-mini-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  background: #28a754;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid #ffffff;
+  flex-shrink: 0;
+}
+
+.w98-window.anomaly .w98-mini-ico {
+  background: #9e1c1c;
+}
+
+.w98-title-text {
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w98-title-btns {
+  display: flex;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.w98-win-btn {
+  width: 19px;
+  height: 17px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #c0c0c0;
+  color: #000000;
+  font-family: "Tahoma", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  border-top: 1.5px solid #ffffff;
+  border-left: 1.5px solid #ffffff;
+  border-right: 1.5px solid #404040;
+  border-bottom: 1.5px solid #404040;
+  cursor: pointer;
+}
+
+.w98-win-btn:active {
+  border-top: 1.5px solid #404040;
+  border-left: 1.5px solid #404040;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+}
+
+.w98-window.anomaly .w98-win-btn.close-btn {
+  color: #8b1111;
+}
+
+/* 经典菜单栏 */
+.w98-menubar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  background: #d4d0c8;
+  border-bottom: 1px solid #808080;
+}
+
+.w98-menu-item {
+  position: relative;
+}
+
+.w98-menu-trigger {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #111111;
+  cursor: pointer;
+}
+
+.w98-menu-trigger:hover,
+.w98-menu-item.open .w98-menu-trigger {
+  background: #000080;
+  color: #ffffff;
+}
+
+.w98-window.anomaly .w98-menu-trigger:hover,
+.w98-window.anomaly .w98-menu-item.open .w98-menu-trigger {
+  background: #7c1115;
+}
+
+.w98-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 215px;
+  z-index: 25;
+  background: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  padding: 3px;
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.28);
+}
+
+.w98-menu-item.open .w98-dropdown {
+  display: block;
+}
+
+.w98-dropdown button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: #111111;
+  cursor: pointer;
+}
+
+.w98-dropdown button:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+.w98-dd-sep {
+  height: 1px;
+  background: #808080;
+  border-bottom: 1px solid #ffffff;
+  margin: 4px 2px;
+}
+
+/* 原版 Java 校园导航清新绿色顶栏 */
+.w98-app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  background: #ffffff;
+  border-bottom: 2px solid #d5e5da;
+}
+
+.w98-window.anomaly .w98-app-header {
+  background: #f5ebeb;
+  border-bottom-color: #c89b9b;
+}
+
+.w98-app-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.w98-app-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #28a754;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+}
+
+.w98-window.anomaly .w98-app-logo {
+  background: #8b1414;
+}
+
+.w98-app-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1c2d22;
+}
+
+.w98-window.anomaly .w98-app-name {
+  color: #6b0f12;
+}
+
+.w98-app-sub {
+  font-size: 11.5px;
+  color: #5b6d62;
+}
+
+.w98-window.anomaly .w98-app-sub {
+  color: #8b1a1a;
+  font-weight: 700;
+}
+
+.w98-app-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 4px 9px;
+  background: #f4f8f5;
+  border: 1px solid #c9dcd0;
+}
+
+.w98-window.anomaly .w98-app-clock {
+  background: #2c0d0e;
+  border-color: #8b1a1a;
+  color: #ffd7d7;
+}
+
+.w98-clock-lbl {
+  font-size: 10.5px;
+  color: #6a7d70;
+}
+
+.w98-window.anomaly .w98-clock-lbl {
+  color: #e59898;
+}
+
+.w98-app-clock strong {
+  font-size: 12.5px;
+  color: #1e4d30;
+}
+
+.w98-window.anomaly .w98-app-clock strong {
+  color: #ff6b6b;
+}
+
+/* 主工作区：左侧 300px 导航/导览/管理面板 + 右侧矢量地图画布 */
+.w98-workspace {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  background: #f4f8f5;
+}
+
+.w98-sidebar {
+  background: #f4f8f5;
+  border-right: 2px solid #c9d8ce;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.w98-window.anomaly .w98-sidebar {
+  background: #f3ecec;
+  border-right-color: #c7acac;
+}
+
+.w98-side-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #dde8e0;
+  border-bottom: 1px solid #b8cbbd;
+}
+
+.w98-window.anomaly .w98-side-tabs {
+  background: #e2d4d4;
+  border-bottom-color: #bc9f9f;
+}
+
+.w98-side-tab {
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  background: transparent;
+  padding: 8px 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #445a4c;
+  cursor: pointer;
+}
+
+.w98-side-tab.active {
+  background: #ffffff;
+  color: #1b8c44;
+  border-bottom-color: #28a754;
+}
+
+.w98-window.anomaly .w98-side-tab.active {
+  color: #8b1414;
+  border-bottom-color: #9e1c1c;
+}
+
+.w98-side-pane {
+  display: none;
+  padding: 10px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.w98-side-pane.active {
+  display: flex;
+}
+
+.w98-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.w98-field-group label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #465b4e;
+}
+
+.w98-select {
+  width: 100%;
+  padding: 5px 7px;
+  font-size: 12.5px;
+  background: #ffffff;
+  color: #1a241e;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #dfdfdf;
+  border-bottom: 1.5px solid #dfdfdf;
+}
+
+.w98-swap-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -2px 0;
+}
+
+.w98-action-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* 经典 3D 凸起 Win98 按钮 */
+.w98-btn {
+  padding: 5px 9px;
+  background: #d4d0c8;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 700;
+  border-top: 1.5px solid #ffffff;
+  border-left: 1.5px solid #ffffff;
+  border-right: 1.5px solid #404040;
+  border-bottom: 1.5px solid #404040;
+  cursor: pointer;
+}
+
+.w98-btn:active {
+  border-top: 1.5px solid #404040;
+  border-left: 1.5px solid #404040;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+}
+
+.w98-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.w98-btn.mini {
+  padding: 3px 7px;
+  font-size: 11.5px;
+}
+
+.w98-btn.green-w98 {
+  background: #28a754;
+  color: #ffffff;
+  border-top-color: #6cd690;
+  border-left-color: #6cd690;
+  border-right-color: #166130;
+  border-bottom-color: #166130;
+}
+
+.w98-window.anomaly .w98-btn.green-w98,
+.w98-btn.danger {
+  background: #9e1c1c;
+  color: #ffffff;
+  border-top-color: #e07878;
+  border-left-color: #e07878;
+  border-right-color: #540b0b;
+  border-bottom-color: #540b0b;
+}
+
+.w98-btn.primary-w98 {
+  background: #000080;
+  color: #ffffff;
+  border-top-color: #5a7de0;
+  border-left-color: #5a7de0;
+  border-right-color: #00003d;
+  border-bottom-color: #00003d;
+}
+
+.w98-window.anomaly .w98-btn.primary-w98 {
+  background: #8b1414;
+  border-top-color: #dc7c7c;
+  border-left-color: #dc7c7c;
+  border-right-color: #470808;
+  border-bottom-color: #470808;
+}
+
+.w98-btn.active {
+  background: #e67e22;
+  color: #ffffff;
+  border-top-color: #9b510f;
+  border-left-color: #9b510f;
+  border-right-color: #ffd3a8;
+  border-bottom-color: #ffd3a8;
+}
+
+/* 路径结果框 */
+.w98-route-box {
+  background: #ffffff;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+  padding: 8px;
+  max-height: 270px;
+  overflow-y: auto;
+}
+
+.w98-route-head {
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed #c8d8cd;
+}
+
+.w98-route-head.anom {
+  border-bottom-color: #d9a0a0;
+  color: #8b1111;
+}
+
+.w98-route-meta {
+  font-size: 11px;
+  color: #5a6d60;
+  margin-top: 2px;
+}
+
+.w98-badge-err {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 5px;
+  background: #b71c1c;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.w98-sim-strip {
+  background: #eef7f1;
+  border: 1px solid #b8d8c2;
+  padding: 6px;
+  margin-bottom: 6px;
+}
+
+.w98-window.anomaly .w98-sim-strip {
+  background: #fbebeb;
+  border-color: #dca3a3;
+}
+
+.w98-sim-hint {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1f4f30;
+  margin-bottom: 4px;
+}
+
+.w98-window.anomaly .w98-sim-hint {
+  color: #8b1111;
+}
+
+.w98-progress-track {
+  height: 11px;
+  background: #ffffff;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #dfdfdf;
+  border-bottom: 1px solid #dfdfdf;
+  padding: 1px;
+}
+
+.w98-progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #000080 0 8px, #ffffff 8px 10px);
+  transition: width 0.08s linear;
+}
+
+.w98-window.anomaly .w98-progress-fill {
+  background: repeating-linear-gradient(90deg, #9e1c1c 0 8px, #ffffff 8px 10px);
+}
+
+.w98-step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.w98-step-item {
+  font-size: 11.5px;
+  color: #27362d;
+  display: flex;
+  gap: 4px;
+}
+
+.w98-step-item.anom {
+  color: #8b1111;
+  font-weight: 700;
+}
+
+.w98-step-no {
+  color: #28a754;
+  font-weight: 700;
+}
+
+.w98-step-item.anom .w98-step-no {
+  color: #b71c1c;
+}
+
+.w98-route-empty {
+  font-size: 12px;
+  color: #9e1c1c;
+  padding: 6px 2px;
+}
+
+/* 地点导览页签 */
+.w98-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.w98-cat-btn {
+  padding: 2px 6px;
+  font-size: 11px;
+  background: #e6efe9;
+  border: 1px solid #b8cbbd;
+  color: #364e3e;
+  cursor: pointer;
+}
+
+.w98-cat-btn.active {
+  background: #28a754;
+  border-color: #1d7d3e;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.w98-place-list {
+  background: #ffffff;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+  max-height: 185px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.w98-place-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #edf2ee;
+  background: #ffffff;
+  padding: 5px 7px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.w98-place-row:hover {
+  background: #edf6f0;
+}
+
+.w98-place-row.active {
+  background: #000080;
+  color: #ffffff;
+}
+
+.w98-place-row.anom {
+  background: #fff0f0;
+  color: #8b1111;
+  font-weight: 700;
+}
+
+.w98-place-row.anom.active {
+  background: #8b1111;
+  color: #ffffff;
+}
+
+.w98-cat-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.w98-place-name {
+  flex: 1;
+}
+
+.w98-place-coord {
+  font-size: 10.5px;
+  opacity: 0.78;
+}
+
+.w98-place-card {
+  background: #ffffff;
+  border: 1px solid #c3d5c8;
+  padding: 8px;
+}
+
+.w98-place-card.anom {
+  border-color: #b71c1c;
+  background: #fff5f5;
+}
+
+.w98-pc-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.w98-cat-pill {
+  padding: 1px 6px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.w98-pc-meta {
+  font-size: 11.5px;
+  color: #55675b;
+  margin-bottom: 2px;
+}
+
+.w98-pc-desc {
+  margin: 5px 0 6px;
+  font-size: 11.5px;
+  color: #24332a;
+}
+
+.w98-anom-note {
+  font-size: 11.5px;
+  color: #8b1111;
+  background: #fdecec;
+  border-left: 3px solid #b71c1c;
+  padding: 5px 7px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.w98-pc-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* 校园管理页签 */
+.w98-manage-box {
+  background: #ffffff;
+  border: 1px solid #c3d5c8;
+  padding: 8px;
+}
+
+.w98-manage-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #233b2b;
+  margin-bottom: 6px;
+}
+
+.w98-manage-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.w98-sub-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #45594c;
+  margin-top: 2px;
+}
+
+.w98-road-list {
+  background: #ffffff;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.w98-road-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  border-bottom: 1px solid #edf2ee;
+}
+
+.w98-road-row.blocked {
+  background: #fff1f1;
+}
+
+.w98-road-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.w98-road-info strong {
+  font-size: 11.5px;
+  color: #1f3025;
+}
+
+.w98-road-row.blocked .w98-road-info strong {
+  color: #9e1c1c;
+}
+
+.w98-road-sub {
+  font-size: 10.5px;
+  color: #65786b;
+}
+
+.w98-log-box {
+  background: #ffffff;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+  padding: 6px;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.w98-log-line {
+  color: #2c3e32;
+  margin-bottom: 3px;
+}
+
+.w98-log-line.alert {
+  color: #9e1c1c;
+  font-weight: 700;
+}
+
+/* 右侧矢量地图画布区 */
+.w98-map-stage {
+  background: #e4ece6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  min-width: 0;
+}
+
+.w98-window.anomaly .w98-map-stage {
+  background: #cdd5d1;
+}
+
+#m99MapCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #ffffff;
+  border-bottom: 1.5px solid #ffffff;
+}
+
+/* Win98 经典四格凹陷状态栏 */
+.w98-statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px 4px;
+  background: #d4d0c8;
+  border-top: 1px solid #808080;
+  font-size: 11.5px;
+}
+
+.w98-stat-pane {
+  padding: 2px 7px;
+  background: #d4d0c8;
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+  color: #222222;
+}
+
+.w98-stat-pane.grow {
+  flex: 1 1 220px;
+}
+
+.w98-window.anomaly .w98-stat-pane {
+  color: #6b0f12;
+  font-weight: 700;
+}
+
+/* 严格限定于 Win98 窗体内部的对话提示层 */
+.w98-dialog-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: rgba(18, 22, 24, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.w98-dialog-layer[hidden] {
+  display: none;
+}
+
+.w98-dialog {
+  width: 100%;
+  max-width: 390px;
+  background: #d4d0c8;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.36);
+}
+
+.w98-dialog.wide-dlg {
+  max-width: 560px;
+}
+
+.w98-dlg-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.w98-dialog.anomaly-dlg .w98-dlg-title {
+  background: linear-gradient(90deg, #5c080c, #9e1c1c);
+}
+
+.w98-dlg-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 10px;
+}
+
+.w98-dlg-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 18px;
+  flex-shrink: 0;
+  border: 2px solid #222222;
+}
+
+.w98-dlg-icon.warn {
+  background: #f5c518;
+  color: #111111;
+}
+
+.w98-dlg-icon.err {
+  background: #c62828;
+  color: #ffffff;
+}
+
+.w98-dlg-icon.info {
+  background: #1d6fa5;
+  color: #ffffff;
+}
+
+.w98-dlg-strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111111;
+  margin-bottom: 5px;
+}
+
+.w98-dialog.anomaly-dlg .w98-dlg-strong {
+  color: #7c0f12;
+}
+
+.w98-dlg-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #2c2c2c;
+  line-height: 1.6;
+}
+
+.w98-dlg-notepad {
+  padding: 8px;
+}
+
+.w98-dlg-notepad pre {
+  margin: 0;
+  padding: 8px 10px;
+  background: #ffffff;
+  color: #1b221e;
+  border-top: 1.5px solid #808080;
+  border-left: 1.5px solid #808080;
+  border-right: 1.5px solid #dfdfdf;
+  border-bottom: 1.5px solid #dfdfdf;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11.5px;
+  line-height: 1.55;
+  max-height: 260px;
+  overflow: auto;
+  white-space: pre;
+}
+
+.w98-dlg-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 14px 12px;
+}
+
+.mirror-archive-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 0 4px;
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 960px) {
+  .w98-workspace {
+    grid-template-columns: 1fr;
+  }
+  /* 窄屏与手机端地图置顶，左侧控制面板自然沉底方便单手操作 */
+  .w98-map-stage {
+    order: -1;
+    border-bottom: 2px solid #c9d8ce;
+  }
+  .w98-sidebar {
+    border-right: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .w98-bezel {
+    padding: 6px;
+  }
+  .w98-app-header {
+    padding: 8px 10px;
+  }
+  .w98-app-clock {
+    width: 100%;
+    align-items: flex-start;
+  }
+  .w98-action-stack {
+    grid-template-columns: 1fr;
+  }
+  .w98-stat-pane {
+    width: 100%;
+  }
+  .mirror-archive-foot .ink-btn {
+    width: 100%;
+    text-align: center;
   }
 }

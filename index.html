@@ -6,8 +6,8 @@
   <title>镇魔司 · 东海署｜0717 异常管控与档案卷宗平台</title>
   <meta name="description" content="原创中式模拟恐怖《东海理工学院异常档案 · 第十七号坐标系》红头宣纸档案库（纯属艺术虚构）。" />
   <link rel="icon" href="./assets/logo_zhenmosi_donghai.png" type="image/png" />
-  <link rel="stylesheet" href="./handwriting_fonts.css?v=315" />
-  <link rel="stylesheet" href="./styles.css?v=315" />
+  <link rel="stylesheet" href="./handwriting_fonts.css?v=316" />
+  <link rel="stylesheet" href="./styles.css?v=316" />
 </head>
 <body>
   <!-- 顶部密级与时间校验眉栏 -->
@@ -137,6 +137,7 @@
         <div class="lead-links">
           <button class="ink-btn primary" data-goto="dossiers" type="button">查阅全部 13 宗已知异常正卷</button>
           <button class="ink-btn" data-goto="timeline" type="button">纵览 1978–2026 表里编年总卷</button>
+          <button class="ink-btn" data-goto="topology" data-ring="mirror99" type="button">运行 1999 校园导航实机镜像</button>
           <button class="ink-btn" data-goto="evidence" data-evsub="artifacts" type="button">检视 6 件封存纸质物证原件</button>
           <button class="ink-btn" data-goto="evidence" data-evsub="audio" type="button">启动声谱与载波鉴真台</button>
           <button class="ink-btn" data-goto="protocol" type="button">夜间异常自查与 06:30 指引</button>
@@ -304,10 +305,11 @@
     <!-- ==================== 叁：内外双环态势图 ==================== -->
     <section id="tab-topology" class="tab-panel">
       <div class="sec-title-bar">
-        <h3>东海理工内环 16+1 测绘坐标系 × 全市 16 处古水闸声纳网</h3>
+        <h3>东海理工内环 16+1 测绘坐标系 × 全市 16 处古水闸声纳网 × 1999 实机镜像</h3>
         <div class="ring-switch">
           <button class="ring-tab active" data-ring="inner" type="button">内环：校园 16+1 实测图</button>
           <button class="ring-tab" data-ring="outer" type="button">外环：全市 16 处古水闸</button>
+          <button class="ring-tab" data-ring="mirror99" type="button">镜像：1999 导航 v1.0</button>
         </div>
       </div>
 
@@ -406,6 +408,191 @@
             <div class="side-meta mono-num" id="sluiceMeta">1978 同期修建 · 东海市古岳溪盆地外围</div>
             <div id="sluiceBody" class="side-body"></div>
           </aside>
+        </div>
+      </div>
+
+      <!-- 1999 实机镜像视图：302 机房 14 号机只读磁盘快照 -->
+      <div id="ring-mirror99" class="ring-view">
+        <div class="map-header-strip">
+          <div class="crest-status-line">
+            <img id="m99CrestImg" src="./assets/logo_dhit_blue.png" alt="东海理工学院校徽" />
+            <div>
+              <div id="m99CrestTitle" class="crest-title">教学楼 2 · 302 机房 14 号终端只读磁盘镜像（1999 归档）</div>
+              <div id="m99CrestSub" class="crest-sub mono-num">归档号：DHIT-SEC-1999-1121-302 ｜ map.txt 实测：16 建筑 / 31 道路 ｜ 校验基准 06:30</div>
+            </div>
+          </div>
+          <div class="drift-actions">
+            <button id="m99BtnAnomaly" class="ink-btn danger" type="button">切入 02:14 异常镜像</button>
+            <button id="m99BtnReset0630" class="ink-btn primary" type="button">执行 06:30 强制校验</button>
+          </div>
+        </div>
+
+        <p class="desk-intro" style="margin-bottom:14px;">
+          本终端为 0717 电子取证室自东海理工学院教学楼 2 三层 <strong>302 机房 14 号机</strong> 封存提取之只读镜像，还原 1999 年《智慧校园导航系统 v1.0》实机交互界面。表世界基准下可正常推演最短路径、模拟步行或于「校园管理」手动封路；切入 <strong>02:14 异常镜像</strong> 后，可复现连续施工封路强制导引、断电自主编辑模式及关闭窗口时之异常拦截记录。
+        </p>
+
+        <!-- 嵌入式 Win98 只读镜像窗体（严守外围红头宣纸底色，绝不弹窗遮挡全站） -->
+        <div class="w98-bezel">
+          <div id="m99Window" class="w98-window">
+            <!-- Win98 经典标题栏 -->
+            <div class="w98-titlebar">
+              <div class="w98-title-left">
+                <span class="w98-mini-ico" aria-hidden="true">导</span>
+                <span id="m99TitleText" class="w98-title-text">智慧校园导航系统 v1.0 — [302机房14号机只读镜像 / map.txt]</span>
+              </div>
+              <div class="w98-title-btns">
+                <button id="m99WinMin" class="w98-win-btn" type="button" title="最小化">_</button>
+                <button id="m99WinMax" class="w98-win-btn" type="button" title="切换里程标签">□</button>
+                <button id="m99WinClose" class="w98-win-btn close-btn" type="button" title="关闭镜像程序">×</button>
+              </div>
+            </div>
+
+            <!-- Win98 经典菜单栏 -->
+            <div class="w98-menubar" role="menubar">
+              <div class="w98-menu-item" data-m99-menu="file">
+                <button type="button" class="w98-menu-trigger" data-m99-trigger="file">文件(<u>F</u>)</button>
+                <div class="w98-dropdown">
+                  <button type="button" data-m99-cmd="view_maptxt">查看 map.txt 原始文本...</button>
+                  <button type="button" data-m99-cmd="enter_0214">加载 02:14 异常镜像快照</button>
+                  <button type="button" data-m99-cmd="reload_0630">执行 06:30 校验重载</button>
+                  <div class="w98-dd-sep"></div>
+                  <button type="button" data-m99-cmd="jump_dossier">查阅关联正卷（东镇档·讯-002）</button>
+                </div>
+              </div>
+              <div class="w98-menu-item" data-m99-menu="view">
+                <button type="button" class="w98-menu-trigger" data-m99-trigger="view">视图(<u>V</u>)</button>
+                <div class="w98-dropdown">
+                  <button type="button" data-m99-cmd="toggle_labels">显示 / 隐藏道路距离标签</button>
+                </div>
+              </div>
+              <div class="w98-menu-item" data-m99-menu="route">
+                <button type="button" class="w98-menu-trigger" data-m99-trigger="route">路径(<u>R</u>)</button>
+                <div class="w98-dropdown">
+                  <button type="button" data-m99-cmd="calc_route">立即执行 Dijkstra 路径规划</button>
+                </div>
+              </div>
+              <div class="w98-menu-item" data-m99-menu="tools">
+                <button type="button" class="w98-menu-trigger" data-m99-trigger="tools">工具(<u>T</u>)</button>
+                <div class="w98-dropdown">
+                  <button type="button" data-m99-cmd="open_manage">打开「校园管理」面板</button>
+                  <button type="button" data-m99-cmd="toggle_edit">切换地图编辑模式</button>
+                </div>
+              </div>
+              <div class="w98-menu-item" data-m99-menu="help">
+                <button type="button" class="w98-menu-trigger" data-m99-trigger="help">帮助(<u>H</u>)</button>
+                <div class="w98-dropdown">
+                  <button type="button" data-m99-cmd="about">关于《智慧校园导航系统 v1.0》...</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 1999 原版校园导航绿色顶栏 -->
+            <div class="w98-app-header">
+              <div class="w98-app-brand">
+                <div id="m99AppLogo" class="w98-app-logo">导</div>
+                <div>
+                  <div class="w98-app-name">东海理工学院 · 智慧校园导航系统 v1.0</div>
+                  <div id="m99AppSub" class="w98-app-sub">16 处校内建筑 · 31 条实测道路 · Dijkstra 路径规划引擎</div>
+                </div>
+              </div>
+              <div class="w98-app-clock">
+                <span class="w98-clock-lbl">终端系统时钟</span>
+                <strong id="m99InternalClock" class="mono-num">1999-11-19 19:30:08</strong>
+              </div>
+            </div>
+
+            <!-- 主工作区：左侧原版三页签控制面板 + 右侧 1200×800 矢量地图 -->
+            <div class="w98-workspace">
+              <aside class="w98-sidebar">
+                <div class="w98-side-tabs">
+                  <button type="button" class="w98-side-tab active" data-m99tab="nav">路径导航</button>
+                  <button type="button" class="w98-side-tab" data-m99tab="places">地点导览</button>
+                  <button type="button" class="w98-side-tab" data-m99tab="manage">校园管理</button>
+                </div>
+
+                <!-- 面板 1：路径导航 -->
+                <div id="m99-pane-nav" class="w98-side-pane active">
+                  <div class="w98-field-group">
+                    <label for="m99StartSelect">起点建筑</label>
+                    <select id="m99StartSelect" class="w98-select"></select>
+                  </div>
+                  <div class="w98-swap-row">
+                    <button id="m99BtnSwap" type="button" class="w98-btn mini">⇅ 互换起终点</button>
+                  </div>
+                  <div class="w98-field-group">
+                    <label for="m99EndSelect">终点建筑</label>
+                    <select id="m99EndSelect" class="w98-select"></select>
+                  </div>
+                  <div class="w98-field-group">
+                    <label for="m99ModeSelect">出行策略</label>
+                    <select id="m99ModeSelect" class="w98-select">
+                      <option value="SHORTEST_WALK">步行最短距离（1.25 m/s）</option>
+                      <option value="SHADED_WALK">林荫避暑步行（优先林荫道）</option>
+                      <option value="BIKE_FASTEST">校园骑行最快（避开木栈道/小径）</option>
+                    </select>
+                  </div>
+                  <div class="w98-action-stack">
+                    <button id="m99BtnCalc" type="button" class="w98-btn green-w98">规划路线</button>
+                    <button id="m99BtnSimWalk" type="button" class="w98-btn">▶ 开始模拟导航</button>
+                  </div>
+                  <div id="m99RouteOutput" class="w98-route-box"></div>
+                </div>
+
+                <!-- 面板 2：地点导览 -->
+                <div id="m99-pane-places" class="w98-side-pane">
+                  <div class="w98-cat-bar">
+                    <button type="button" class="w98-cat-btn active" data-m99-cat="ALL">全部</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="TEACHING">教学</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="LIBRARY">图书</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="DINING">餐饮</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="DORM">宿舍</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="SPORTS">运动</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="SERVICE">服务</button>
+                    <button type="button" class="w98-cat-btn" data-m99-cat="GATE">校门</button>
+                  </div>
+                  <div id="m99PlaceList" class="w98-place-list"></div>
+                  <div id="m99PlaceDetail" class="w98-place-detail"></div>
+                </div>
+
+                <!-- 面板 3：校园管理（含标志性「地图编辑模式」与 31 条道路封路台账） -->
+                <div id="m99-pane-manage" class="w98-side-pane">
+                  <div class="w98-manage-box">
+                    <div class="w98-manage-title">地图编辑与施工封路控制</div>
+                    <div class="w98-manage-btns">
+                      <button id="m99BtnEditMode" type="button" class="w98-btn">开启地图编辑模式</button>
+                      <button id="m99BtnGhostEdit" type="button" class="w98-btn danger">复现 02:14 断电自主编辑</button>
+                      <button id="m99BtnUnblockAll" type="button" class="w98-btn mini">恢复全部常规通行</button>
+                    </div>
+                  </div>
+                  <div class="w98-sub-label">校内 31 条道路通行状态（点击切换施工封路）：</div>
+                  <div id="m99RoadList" class="w98-road-list"></div>
+                  <div class="w98-sub-label">终端运行日志：</div>
+                  <div id="m99LogBox" class="w98-log-box"></div>
+                </div>
+              </aside>
+
+              <!-- 右侧矢量地图画布 -->
+              <div class="w98-map-stage">
+                <canvas id="m99MapCanvas" width="1200" height="800"></canvas>
+              </div>
+            </div>
+
+            <!-- Win98 经典四格凹陷状态栏 -->
+            <div class="w98-statusbar">
+              <div id="m99StatMsg" class="w98-stat-pane grow">就绪</div>
+              <div id="m99StatNodes" class="w98-stat-pane mono-num">节点：16 / 道路：31</div>
+              <div id="m99StatCoord" class="w98-stat-pane mono-num">坐标 (558, 456)</div>
+              <div id="m99StatPower" class="w98-stat-pane mono-num">供电：AC 220V ｜ 校验正常</div>
+            </div>
+
+            <!-- 严格限定于 Win98 窗体内部的对话框层（绝不遮挡外围宣纸站） -->
+            <div id="m99DialogLayer" class="w98-dialog-layer" hidden></div>
+          </div>
+        </div>
+
+        <div class="mirror-archive-foot">
+          <span>取证依据：1999-11-21 封存之教学楼 2 三层 302 机房 14 号机硬盘镜像（工号 990417 最后保存）</span>
+          <button id="m99JumpDossierBtn" type="button" class="ink-btn">查阅对应红头正卷（东镇档·讯-002）→</button>
         </div>
       </div>
     </section>
@@ -660,8 +847,9 @@
     </div>
   </footer>
 
-  <script src="./data.js?v=315"></script>
-  <script src="./archive_extensions.js?v=315"></script>
-  <script src="./app.js?v=315"></script>
+  <script src="./data.js?v=316"></script>
+  <script src="./archive_extensions.js?v=316"></script>
+  <script src="./mirror1999.js?v=316"></script>
+  <script src="./app.js?v=316"></script>
 </body>
 </html>

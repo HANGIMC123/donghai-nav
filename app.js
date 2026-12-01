@@ -113,20 +113,31 @@
     if (tabName === "topology") {
       drawInnerMap();
       drawOuterSonar();
+      if (state.activeRing === "mirror99" && window.ZMS_MIRROR99 && window.ZMS_MIRROR99.redraw) {
+        window.ZMS_MIRROR99.redraw();
+      }
     }
   }
 
   function switchRing(ringName) {
-    state.activeRing = ringName === "outer" ? "outer" : "inner";
-    document.querySelectorAll(".ring-tab").forEach((btn) => {
+    const validRings = ["inner", "outer", "mirror99"];
+    state.activeRing = validRings.includes(ringName) ? ringName : "inner";
+    document.querySelectorAll("#tab-topology .ring-tab[data-ring]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.ring === state.activeRing);
     });
-    $("ring-inner").classList.toggle("active", state.activeRing === "inner");
-    $("ring-outer").classList.toggle("active", state.activeRing === "outer");
+    const innerEl = $("ring-inner");
+    const outerEl = $("ring-outer");
+    const m99El = $("ring-mirror99");
+    if (innerEl) innerEl.classList.toggle("active", state.activeRing === "inner");
+    if (outerEl) outerEl.classList.toggle("active", state.activeRing === "outer");
+    if (m99El) m99El.classList.toggle("active", state.activeRing === "mirror99");
     if (state.activeRing === "inner") {
       drawInnerMap();
-    } else {
+    } else if (state.activeRing === "outer") {
       drawOuterSonar();
+    } else if (state.activeRing === "mirror99" && window.ZMS_MIRROR99) {
+      if (window.ZMS_MIRROR99.init) window.ZMS_MIRROR99.init();
+      if (window.ZMS_MIRROR99.redraw) window.ZMS_MIRROR99.redraw();
     }
   }
 
@@ -152,12 +163,15 @@
           window.ZMS_EXT_API.openEvidenceSub(btn.dataset.evsub);
         } else {
           switchTab(btn.dataset.goto);
+          if (btn.dataset.goto === "topology" && btn.dataset.ring) {
+            switchRing(btn.dataset.ring);
+          }
         }
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    document.querySelectorAll(".ring-tab").forEach((btn) => {
+    document.querySelectorAll("#tab-topology .ring-tab[data-ring]").forEach((btn) => {
       btn.addEventListener("click", () => switchRing(btn.dataset.ring));
     });
 
@@ -1773,6 +1787,7 @@
   /* ---------------- 启动入口 ---------------- */
   window.ZMS_NAV = {
     switchTab,
+    switchRing,
     openDossier: openDossierInline,
     openPerson: openPersonInline
   };
