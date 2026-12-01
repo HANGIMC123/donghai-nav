@@ -251,15 +251,15 @@ code {
   border: none;
   border-bottom: 3px solid transparent;
   color: var(--ink-sub);
-  padding: 12px 16px;
+  padding: 12px 13px;
   min-height: 46px;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   transition: color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -1576,6 +1576,128 @@ code {
   color: var(--bureau-blue);
 }
 
+/* ==================== 陆：镇魔司东海署人员编制与履历花名册 ==================== */
+.personnel-metrics {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.personnel-entry {
+  grid-template-columns: 186px 1fr 122px;
+}
+
+.person-head-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+
+.person-head-line .person-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.person-role {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--bureau-blue);
+}
+
+.person-cases-inline {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.pc-lbl {
+  color: var(--ink-muted);
+}
+
+.person-case-pill {
+  padding: 1px 7px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule);
+  color: var(--ink-sub);
+  font-size: 11.5px;
+}
+
+.person-bio-block {
+  padding: 14px 16px;
+  background: var(--paper-warm);
+  border-left: 3px solid var(--bureau-blue);
+  margin-bottom: 22px;
+}
+
+.person-bio-block h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  color: var(--bureau-blue);
+}
+
+.person-bio-block p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-sub);
+}
+
+.person-dossier-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.person-dossier-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 14px;
+  background: #fdfbf6;
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.person-dossier-btn:hover {
+  background: var(--paper-warm);
+  border-color: var(--seal-red);
+}
+
+.pdb-code {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--seal-red);
+  white-space: nowrap;
+}
+
+.pdb-title {
+  flex: 1;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pdb-go {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bureau-blue);
+  white-space: nowrap;
+}
+
 /* ==================== 宣纸文末页脚 ==================== */
 .folio-footer {
   border-top: 1px solid var(--rule-strong);
@@ -1643,7 +1765,8 @@ code {
     grid-template-columns: 1fr;
     gap: 8px;
   }
-  .dossier-entry {
+  .dossier-entry,
+  .personnel-entry {
     grid-template-columns: 1fr;
     gap: 8px;
   }
@@ -1811,6 +1934,11 @@ code {
   }
   .decrypted-folio {
     padding: 16px 14px;
+  }
+  .person-dossier-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
   .footer-right {
     text-align: left;

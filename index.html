@@ -54,20 +54,24 @@
   <nav class="ledger-nav" aria-label="卷宗总目导航">
     <div class="nav-inner">
       <button class="nav-tab active" data-tab="overview" type="button">
-        <span class="nav-num">壹</span>署务总览与编制
+        <span class="nav-num">壹</span>署务总览
       </button>
       <button class="nav-tab" data-tab="dossiers" type="button">
-        <span class="nav-num">贰</span>已知异常卷宗
+        <span class="nav-num">贰</span>异常卷宗
         <span class="nav-count" id="dossierTotalBadge">13</span>
       </button>
       <button class="nav-tab" data-tab="topology" type="button">
-        <span class="nav-num">叁</span>内外双环态势图
+        <span class="nav-num">叁</span>双环态势图
       </button>
       <button class="nav-tab" data-tab="arsenal" type="button">
-        <span class="nav-num">肆</span>武装弹药与镇煞规制
+        <span class="nav-num">肆</span>武装规制
+      </button>
+      <button class="nav-tab" data-tab="personnel" type="button">
+        <span class="nav-num">伍</span>人员编制
+        <span class="nav-count" id="personnelTotalBadge">12</span>
       </button>
       <button class="nav-tab" data-tab="terminal" type="button">
-        <span class="nav-num">伍</span>绝密口令检索台
+        <span class="nav-num">陆</span>口令检索
         <span class="nav-count red" id="unlockedBadge">0/9</span>
       </button>
     </div>
@@ -115,6 +119,7 @@
           <button class="ink-btn primary" data-goto="dossiers" type="button">查阅全部 13 宗已知异常正卷</button>
           <button class="ink-btn" data-goto="topology" type="button">调阅内外双环实测态势图</button>
           <button class="ink-btn" data-goto="arsenal" type="button">检视武装弹药与多域联合清册</button>
+          <button class="ink-btn" data-goto="personnel" type="button">查阅东海署人员编制花名册</button>
           <button class="ink-btn" data-goto="terminal" type="button">进入绝密口令检索台</button>
         </div>
       </article>
@@ -170,7 +175,7 @@
       <div class="folio-section">
         <div class="sec-title-bar">
           <h3>二、镇魔司东海署下辖编制与军地协防序列</h3>
-          <span class="sec-ref">外勤骨干全员代号化匿名 · 上级总署建制与经费来源【权限受限 / 待核定】</span>
+          <span class="sec-ref">对外全员代号化匿名 · 上级总署建制【权限受限】 ｜ <button type="button" class="text-link-btn" style="padding:0;" data-goto="personnel">调阅内部人员花名册 →</button></span>
         </div>
         <div id="orgRoster" class="roster-list"></div>
       </div>
@@ -385,7 +390,72 @@
       <div id="arsenalDocument"></div>
     </section>
 
-    <!-- ==================== 伍：绝密口令检索台（宣纸台账检索样式，去 AI 暗黑终端套路） ==================== -->
+    <!-- ==================== 伍：镇魔司东海署人员编制与履历花名册 ==================== -->
+    <section id="tab-personnel" class="tab-panel">
+      <!-- 视图 A：人员编制花名册总目 -->
+      <div id="personnelListView">
+        <div class="sec-title-bar">
+          <h3>镇魔司东海署 · 0717 专班人员编制与履历花名册</h3>
+          <span class="sec-ref">内部实名备案 · 对外一律代号与掩护职务行文 · 点击任意人员调阅完整履历表</span>
+        </div>
+
+        <dl class="ledger-metrics personnel-metrics">
+          <div>
+            <dt>建档核心与关联人员</dt>
+            <dd class="mono-num">12 <span>员</span></dd>
+          </div>
+          <div>
+            <dt>0717 正式在编主官骨干</dt>
+            <dd class="mono-num">9 <span>员</span></dd>
+          </div>
+          <div>
+            <dt>驻校联络与特聘医学顾问</dt>
+            <dd class="mono-num">2 <span>员</span></dd>
+          </div>
+          <div>
+            <dt>涉密失踪 · 权限活跃挂起</dt>
+            <dd class="mono-num">1 <span>员（990417）</span></dd>
+          </div>
+        </dl>
+
+        <div class="filter-strip">
+          <div class="search-line">
+            <label for="personnelSearch" class="search-lbl">花名检索</label>
+            <input id="personnelSearch" type="text" placeholder="检索姓名、职务、保密编号、呼号、掩护身份或参战经历（如 陆振海、洞幺、周明德）..." />
+            <button id="clearPersonnelSearchBtn" class="text-link-btn" type="button" hidden>清空</button>
+          </div>
+
+          <div class="filter-row-group">
+            <div class="filter-line" id="personnelDivGroup">
+              <span class="fl-name">序列</span>
+              <button class="f-tab active" data-pdiv="ALL" type="button">全部序列</button>
+              <button class="f-tab" data-pdiv="cmd" type="button">指挥与总控</button>
+              <button class="f-tab" data-pdiv="field" type="button">外勤与照射</button>
+              <button class="f-tab" data-pdiv="tech" type="button">取证工程医学</button>
+              <button class="f-tab" data-pdiv="liaison" type="button">驻校与涉密关联</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="personnelCountNote" class="registry-summary-line"></div>
+        <div id="personnelList" class="dossier-ledger-list"></div>
+      </div>
+
+      <!-- 视图 B：行内沉浸式《0717 人事机要履历档案表》（非弹窗） -->
+      <article id="personnelDetailView" class="dossier-document" hidden>
+        <div class="doc-nav-bar">
+          <button id="btnBackToPersonnel" class="ink-btn" type="button">← 返回人员编制花名册</button>
+          <div class="doc-nav-siblings">
+            <button id="btnPrevPerson" class="text-link-btn" type="button">上一员</button>
+            <span class="sep">|</span>
+            <button id="btnNextPerson" class="text-link-btn" type="button">下一员</button>
+          </div>
+        </div>
+        <div id="personnelDocContent"></div>
+      </article>
+    </section>
+
+    <!-- ==================== 陆：绝密口令检索台（永久置末 · 宣纸台账检索样式） ==================== -->
     <section id="tab-terminal" class="tab-panel">
       <div class="sec-title-bar">
         <h3>0717 机要卷宗口令检索与脱密残档显影台</h3>

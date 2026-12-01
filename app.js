@@ -22,6 +22,9 @@
     gradeFilter: "ALL",
     searchText: "",
     openDossierId: null,     // 行内展开的正卷 ID（null 为目录簿）
+    personnelDiv: "ALL",
+    personnelSearch: "",
+    openPersonId: null,      // 行内展开的人员履历 ID（null 为花名册）
     arsenalCat: "ALL",
     driftMode: false,
     selectedCampusId: null,  // null 代表明月湖 / 第十七号坐标系
@@ -88,7 +91,7 @@
 
   /* ---------------- 2. 顶部卷宗导航与路由 ---------------- */
   function switchTab(tabName, updateHash = true) {
-    const valid = ["overview", "dossiers", "topology", "arsenal", "terminal"];
+    const valid = ["overview", "dossiers", "topology", "arsenal", "personnel", "terminal"];
     if (!valid.includes(tabName)) tabName = "overview";
     state.activeTab = tabName;
 
@@ -133,6 +136,9 @@
         if (btn.dataset.tab === "dossiers" && state.activeTab === "dossiers" && state.openDossierId) {
           closeDossierDetail();
         }
+        if (btn.dataset.tab === "personnel" && state.activeTab === "personnel" && state.openPersonId) {
+          closePersonDetail();
+        }
         switchTab(btn.dataset.tab);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -141,6 +147,7 @@
     document.querySelectorAll("[data-goto]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (btn.dataset.goto === "dossiers") closeDossierDetail();
+        if (btn.dataset.goto === "personnel") closePersonDetail();
         switchTab(btn.dataset.goto);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
@@ -1354,7 +1361,7 @@
     });
   }
 
-  /* ---------------- 8. 伍：宣纸机要口令检索台 ---------------- */
+  /* ---------------- 8. 陆：宣纸机要口令检索台（永久置末） ---------------- */
   function normalizeCode(raw) {
     return String(raw || "")
       .trim()
@@ -1485,6 +1492,280 @@
     renderTerminalVault();
   }
 
+  /* ---------------- 9. 伍：镇魔司东海署人员编制与履历花名册 ---------------- */
+  function renderPersonnelList() {
+    const listEl = $("personnelList");
+    const countNote = $("personnelCountNote");
+    const totalBadge = $("personnelTotalBadge");
+    const all = DATA.personnel || [];
+    if (totalBadge) totalBadge.textContent = String(all.length);
+    if (!listEl) return;
+
+    const q = state.personnelSearch.trim().toLowerCase();
+    const list = all.filter((p) => {
+      if (state.personnelDiv !== "ALL" && p.division !== state.personnelDiv) return false;
+      if (!q) return true;
+      const hay = [
+        p.name,
+        p.code,
+        p.divisionLabel,
+        p.unit,
+        p.role,
+        p.status,
+        p.birthAndJoin,
+        p.origin,
+        p.coverId,
+        p.summary,
+        p.specialty,
+        (p.career || []).join(" ")
+      ]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    if (countNote) {
+      countNote.textContent = `当前花名册共显示 ${list.length} / ${all.length} 名东海署核心署员及涉密关联人员`;
+    }
+
+    if (list.length === 0) {
+      listEl.innerHTML = `
+        <div style="padding:28px 8px;color:var(--ink-muted);text-align:center;">
+          未检索到匹配署员，请清空搜索词或重置序列筛选。
+        </div>`;
+      return;
+    }
+
+    const dossierLookup = new Map(DATA.dossiers.map((d) => [d.id, d]));
+
+    listEl.innerHTML = list
+      .map((p) => {
+        const caseTags = (p.dossiers || [])
+          .map((did) => dossierLookup.get(did))
+          .filter(Boolean)
+          .slice(0, 3)
+          .map((d) => `<span class="person-case-pill mono-num">${escapeHtml(d.code.replace(/\s+/g, ""))}</span>`)
+          .join("");
+
+        return `
+      <div class="dossier-entry personnel-entry" data-person-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="调阅履历表 ${escapeHtml(p.name)}">
+        <div class="de-left">
+          <span class="de-code mono-num">${escapeHtml(p.code)}</span>
+          <span class="seal-badge ${escapeHtml(p.statusClass)}">${escapeHtml(p.status)}</span>
+        </div>
+        <div class="de-main">
+          <div class="person-head-line">
+            <h4 class="person-name">${escapeHtml(p.name)}</h4>
+            <span class="person-role">${escapeHtml(p.role)}</span>
+          </div>
+          <p class="de-summary">${escapeHtml(p.summary)}</p>
+          <div class="de-meta-line">
+            <span>所属：<strong>${escapeHtml(p.unit)}</strong></span>
+            <span>掩护身份：${escapeHtml(p.coverId)}</span>
+          </div>
+          ${caseTags ? `<div class="person-cases-inline"><span class="pc-lbl">经手卷宗：</span>${caseTags}</div>` : ""}
+        </div>
+        <div class="de-action">调阅履历表 →</div>
+      </div>`;
+      })
+      .join("");
+
+    listEl.querySelectorAll(".personnel-entry").forEach((row) => {
+      const open = () => openPersonInline(row.dataset.personId);
+      row.addEventListener("click", open);
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  function openPersonInline(personId) {
+    const all = DATA.personnel || [];
+    const idx = all.findIndex((item) => item.id === personId);
+    if (idx === -1) return;
+    const p = all[idx];
+    state.openPersonId = p.id;
+
+    if (state.activeTab !== "personnel") {
+      switchTab("personnel");
+    }
+
+    const listView = $("personnelListView");
+    const detailView = $("personnelDetailView");
+    const content = $("personnelDocContent");
+    const prevBtn = $("btnPrevPerson");
+    const nextBtn = $("btnNextPerson");
+
+    if (prevBtn) {
+      prevBtn.disabled = idx === 0;
+      prevBtn.onclick = idx > 0 ? () => openPersonInline(all[idx - 1].id) : null;
+    }
+    if (nextBtn) {
+      nextBtn.disabled = idx === all.length - 1;
+      nextBtn.onclick = idx < all.length - 1 ? () => openPersonInline(all[idx + 1].id) : null;
+    }
+
+    const dossierLookup = new Map(DATA.dossiers.map((d) => [d.id, d]));
+    const relatedDossiers = (p.dossiers || [])
+      .map((did) => dossierLookup.get(did))
+      .filter(Boolean);
+
+    const relatedHtml = relatedDossiers.length
+      ? `<h4 class="doc-sub-h">经手与关联绝密卷宗（点击直阅正卷）</h4>
+         <div class="person-dossier-links">
+           ${relatedDossiers
+             .map(
+               (d) => `
+             <button type="button" class="person-dossier-btn" data-jump-dossier="${escapeHtml(d.id)}">
+               <span class="pdb-code">${escapeHtml(d.code)}</span>
+               <span class="pdb-title">${escapeHtml(d.title)}</span>
+               <span class="pdb-go">展开正卷 →</span>
+             </button>`
+             )
+             .join("")}
+         </div>`
+      : "";
+
+    content.innerHTML = `
+      <div class="full-doc-header">
+        <div class="fdh-agency">镇 魔 司 · 东 海 署</div>
+        <div class="fdh-meta">
+          <span class="mono-num">保密编号：${escapeHtml(p.code)}</span>
+          <span>｜</span>
+          <span class="seal-badge ${escapeHtml(p.statusClass)}">${escapeHtml(p.status)}</span>
+          <span>｜</span>
+          <span>序列：${escapeHtml(p.divisionLabel)}</span>
+        </div>
+        <h2 class="fdh-title">${escapeHtml(p.name)} — ${escapeHtml(p.role)}</h2>
+      </div>
+
+      <div class="spec-grid-table">
+        <div class="spec-cell">
+          <span>姓名 / 内部代号</span>
+          <strong>${escapeHtml(p.name)}（${escapeHtml(p.code)}）</strong>
+        </div>
+        <div class="spec-cell">
+          <span>所属部门序列</span>
+          <strong>${escapeHtml(p.unit)}</strong>
+        </div>
+        <div class="spec-cell">
+          <span>出生与入署节点</span>
+          <strong>${escapeHtml(p.birthAndJoin)}</strong>
+        </div>
+        <div class="spec-cell">
+          <span>原籍 / 调入来源</span>
+          <strong>${escapeHtml(p.origin)}</strong>
+        </div>
+        <div class="spec-cell">
+          <span>对外掩护身份</span>
+          <strong>${escapeHtml(p.coverId)}</strong>
+        </div>
+        <div class="spec-cell">
+          <span>专长与核定方向</span>
+          <strong>${escapeHtml(p.specialty)}</strong>
+        </div>
+      </div>
+
+      <div class="person-bio-block">
+        <h4>任职综述</h4>
+        <p>${escapeHtml(p.summary)}</p>
+      </div>
+
+      <h4 class="doc-sub-h">主要履历与代表勤务经历</h4>
+      <ul class="doc-timeline">
+        ${(p.career || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+      </ul>
+
+      ${relatedHtml}
+
+      ${
+        p.evalNote
+          ? `<div class="redacted-slip">
+               <div class="redacted-slip-head">
+                 <span>${escapeHtml(p.evalNote.label)}</span>
+                 <button type="button" class="reveal-btn" id="personRevealBtn">核验权限 · 显影政审批注</button>
+               </div>
+               <div class="redacted-text" id="personRedactedText">${escapeHtml(p.evalNote.text)}</div>
+             </div>`
+          : ""
+      }
+    `;
+
+    const revealBtn = $("personRevealBtn");
+    const redText = $("personRedactedText");
+    if (revealBtn && redText) {
+      revealBtn.addEventListener("click", () => {
+        const opened = redText.classList.toggle("revealed");
+        revealBtn.textContent = opened ? "重新涂黑封存" : "核验权限 · 显影政审批注";
+      });
+    }
+
+    content.querySelectorAll("[data-jump-dossier]").forEach((btn) => {
+      btn.addEventListener("click", () => openDossierInline(btn.dataset.jumpDossier));
+    });
+
+    listView.hidden = true;
+    detailView.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function closePersonDetail() {
+    state.openPersonId = null;
+    const listView = $("personnelListView");
+    const detailView = $("personnelDetailView");
+    if (listView) listView.hidden = false;
+    if (detailView) detailView.hidden = true;
+  }
+
+  function initPersonnelControls() {
+    const searchInput = $("personnelSearch");
+    const clearBtn = $("clearPersonnelSearchBtn");
+    const backBtn = $("btnBackToPersonnel");
+
+    if (backBtn) {
+      backBtn.addEventListener("click", () => {
+        closePersonDetail();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && state.activeTab === "personnel" && state.openPersonId) {
+        closePersonDetail();
+      }
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        state.personnelSearch = searchInput.value;
+        if (clearBtn) clearBtn.hidden = !state.personnelSearch;
+        renderPersonnelList();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        state.personnelSearch = "";
+        if (searchInput) searchInput.value = "";
+        clearBtn.hidden = true;
+        renderPersonnelList();
+      });
+    }
+
+    document.querySelectorAll("#personnelDivGroup .f-tab").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.personnelDiv = chip.dataset.pdiv;
+        document
+          .querySelectorAll("#personnelDivGroup .f-tab")
+          .forEach((c) => c.classList.toggle("active", c === chip));
+        renderPersonnelList();
+      });
+    });
+  }
+
   /* ---------------- 启动入口 ---------------- */
   document.addEventListener("DOMContentLoaded", () => {
     updateClocks();
@@ -1498,6 +1779,8 @@
     initArsenalTabs();
     renderArsenal();
     initTerminal();
+    initPersonnelControls();
+    renderPersonnelList();
     startAnimationLoop();
   });
 })();
