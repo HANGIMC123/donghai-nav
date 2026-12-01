@@ -91,7 +91,7 @@
 
   /* ---------------- 2. 顶部卷宗导航与路由 ---------------- */
   function switchTab(tabName, updateHash = true) {
-    const valid = ["overview", "dossiers", "topology", "arsenal", "personnel", "terminal"];
+    const valid = ["overview", "timeline", "dossiers", "topology", "evidence", "arsenal", "personnel", "protocol", "terminal"];
     if (!valid.includes(tabName)) tabName = "overview";
     state.activeTab = tabName;
 
@@ -148,7 +148,11 @@
       btn.addEventListener("click", () => {
         if (btn.dataset.goto === "dossiers") closeDossierDetail();
         if (btn.dataset.goto === "personnel") closePersonDetail();
-        switchTab(btn.dataset.goto);
+        if (btn.dataset.goto === "evidence" && btn.dataset.evsub && window.ZMS_EXT_API) {
+          window.ZMS_EXT_API.openEvidenceSub(btn.dataset.evsub);
+        } else {
+          switchTab(btn.dataset.goto);
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
@@ -1767,6 +1771,12 @@
   }
 
   /* ---------------- 启动入口 ---------------- */
+  window.ZMS_NAV = {
+    switchTab,
+    openDossier: openDossierInline,
+    openPerson: openPersonInline
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     updateClocks();
     setInterval(updateClocks, 1000);

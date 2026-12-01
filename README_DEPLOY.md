@@ -4,16 +4,19 @@
 
 ## 一、本地直接查看
 
-直接双击打开本文件夹中的 `index.html` 即可在任意现代浏览器离线浏览全部功能（含内外双环交互地图、Dijkstra 路径推演、13 宗已知异常红头卷宗、24 项武装装备清册、12 员人员编制花名册与 9 份 ARG 口令终端）。
+直接双击打开本文件夹中的 `index.html` 即可在任意现代浏览器离线浏览全部功能（含 1978–2026 表里双轨编年总卷、13 宗已知异常红头卷宗、内外双环交互地图与 Dijkstra 推演、6 件高写实物理物证扫描件与 3 组声谱鉴真台、24 项武装装备清册、12 员人员编制花名册、夜间自查与 06:30 处置指引及 9 份 ARG 口令终端）。
 
 ## 二、一键上传托管到 GitHub Pages
 
 1. 在 GitHub 新建一个 **Public** 仓库（例如 `zhenmosi-donghai-archive`）。
 2. 进入仓库点击 **Add file → Upload files**，将本文件夹内的全部文件与 `assets` 文件夹直接拖入上传并点击 **Commit changes**：
    - `index.html`
+   - `handwriting_fonts.css`
    - `styles.css`
    - `data.js`
+   - `archive_extensions.js`
    - `app.js`
+   - `CNAME`
    - `assets/`（内含 3 枚透明官徽 PNG）
 3. 打开仓库顶部 **Settings → Pages**：
    - **Source** 选 `Deploy from a branch`

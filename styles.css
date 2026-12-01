@@ -128,6 +128,84 @@ code {
   color: #fca5a5;
 }
 
+.strip-drill-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cfe3f8;
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.strip-drill-btn:hover {
+  background: rgba(178, 30, 30, 0.35);
+  border-color: rgba(252, 165, 165, 0.65);
+  color: #fff;
+}
+
+.strip-drill-btn.on {
+  background: var(--seal-red);
+  border-color: #fca5a5;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 凌晨 02:00–04:00 现实低潮期静默监测态（严守宣纸风与镇魔司常驻蓝徽！） */
+.lowtide-notice-bar {
+  background: #f6e7e4;
+  border-bottom: 1.5px solid rgba(178, 30, 30, 0.55);
+  color: #5b1717;
+  font-size: 12.5px;
+}
+
+.lowtide-notice-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 7px 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.lt-tag {
+  background: var(--seal-red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+
+body.lowtide-active .doc-meta-strip {
+  background: #142235;
+  border-bottom-color: #c82424;
+}
+
+body.lowtide-active .folio-page {
+  border-color: rgba(178, 30, 30, 0.32);
+  box-shadow: 0 6px 28px rgba(102, 22, 22, 0.09);
+}
+
+body.lowtide-active .masthead-seal::after {
+  content: "02:14 屏蔽校验";
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--seal-red);
+  font-weight: 700;
+}
+
+body.lowtide-active .masthead-seal {
+  position: relative;
+}
+
 /* ==================== 红头宣纸署务报头 ==================== */
 .red-masthead {
   background: var(--paper-page);
@@ -233,10 +311,10 @@ code {
 .nav-inner {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 10px;
   display: flex;
   align-items: stretch;
-  gap: 2px;
+  gap: 1px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -251,15 +329,15 @@ code {
   border: none;
   border-bottom: 3px solid transparent;
   color: var(--ink-sub);
-  padding: 12px 13px;
+  padding: 11px 8.5px;
   min-height: 46px;
-  font-size: 14px;
+  font-size: 13.4px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   transition: color 0.14s ease, border-color 0.14s ease;
 }
 
@@ -1698,6 +1776,652 @@ code {
   white-space: nowrap;
 }
 
+/* ==================== 贰：1978–2026 表里双轨编年总卷 ==================== */
+.chronicle-ledger {
+  border-top: 2px solid var(--ink);
+}
+
+.chron-item {
+  padding: 20px 6px 18px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.chron-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.chron-date {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--seal-red);
+  letter-spacing: 0.04em;
+}
+
+.chron-agency {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.chron-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chron-col {
+  padding: 12px 14px;
+  background: #fdfbf6;
+  border: 1px solid var(--rule);
+}
+
+.chron-col.secret {
+  background: var(--paper-warm);
+  border-left: 3px solid var(--seal-red);
+}
+
+.chron-col-lbl {
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+  letter-spacing: 0.06em;
+}
+
+.chron-col.secret .chron-col-lbl {
+  color: var(--seal-red);
+}
+
+.chron-col h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.chron-col p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-sub);
+}
+
+.chron-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chron-link {
+  background: var(--paper-page);
+  border: 1px solid var(--rule-strong);
+  color: var(--bureau-blue);
+  padding: 4px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chron-link:hover {
+  border-color: var(--seal-red);
+  color: var(--seal-red);
+  background: var(--seal-red-bg);
+}
+
+.chron-link.person {
+  color: var(--ink);
+  background: var(--paper-tint);
+}
+
+.chron-link.ev {
+  color: var(--seal-red);
+  border-color: rgba(178, 30, 30, 0.45);
+}
+
+/* ==================== 伍：封存纸质物证图录 & 声谱鉴真台 ==================== */
+.artifacts-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.artifact-folio {
+  border: 1px solid var(--rule-strong);
+  background: #fdfbf6;
+  padding: 18px 20px 20px;
+}
+
+.artifact-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.artifact-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--seal-red);
+  display: block;
+}
+
+.artifact-head h4 {
+  margin: 3px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.artifact-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.artifact-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.artifact-folio.expanded .artifact-stage {
+  grid-template-columns: 1fr;
+}
+
+.artifact-canvas-wrap {
+  background: #2b2926;
+  border: 1px solid #4c463d;
+  padding: 6px;
+}
+
+.artifact-scan-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.artifact-folio.expanded .artifact-scan-canvas {
+  max-height: none;
+}
+
+.artifact-note-kicker {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--bureau-blue);
+  border-left: 3px solid var(--seal-red);
+  padding-left: 9px;
+  margin-bottom: 10px;
+}
+
+.artifact-notes ul {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 13.8px;
+  color: var(--ink-sub);
+}
+
+.artifact-notes li {
+  margin-bottom: 6px;
+}
+
+.artifact-clue-box {
+  padding: 10px 12px;
+  background: var(--paper-warm);
+  border: 1px dashed var(--seal-red);
+  font-size: 13.2px;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.artifact-jump-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 声谱鉴真台 */
+.audio-bench-shell {
+  border: 1px solid var(--rule-strong);
+  background: #fdfbf6;
+  padding: 18px 20px 22px;
+}
+
+.audio-bench-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.audio-bench-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.audio-sample-head h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.audio-meta {
+  font-size: 12px;
+  color: var(--bureau-blue);
+  margin-bottom: 6px;
+}
+
+.audio-brief {
+  margin: 0 0 14px;
+  font-size: 13.8px;
+  color: var(--ink-sub);
+}
+
+.audio-scope-frame canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.audio-controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.audio-controls-grid.three-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 波形吻合度计量条 */
+.match-meter-bar {
+  margin: 14px 0 4px;
+  padding: 12px 14px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+}
+
+.match-meter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink-sub);
+  margin-bottom: 7px;
+}
+
+.match-meter-top strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.match-meter-track {
+  position: relative;
+  height: 12px;
+  background: #e4dccb;
+  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.match-thresh-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(154, 91, 8, 0.75);
+  z-index: 2;
+}
+
+.match-thresh-mark.full {
+  background: rgba(28, 107, 69, 0.85);
+}
+
+.match-meter-fill {
+  height: 100%;
+  background: var(--bureau-blue);
+  transition: width 0.08s linear, background-color 0.2s ease;
+}
+
+.match-meter-fill.approx {
+  background: var(--amber);
+}
+
+.match-meter-fill.full {
+  background: var(--green);
+}
+
+.match-state-tag {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.match-state-tag.approx {
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.match-state-tag.full {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* 真实摩斯电码解调输出纸盒 */
+.morse-output-box {
+  margin: 14px 0 12px;
+  padding: 16px 18px;
+  background: var(--paper-tint);
+  border: 1px solid var(--rule-strong);
+}
+
+.morse-output-box.unlocked {
+  background: var(--paper-page);
+  border: 1.5px solid var(--green);
+  border-top: 3px solid var(--green);
+}
+
+.morse-locked-placeholder p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-sub);
+}
+
+.morse-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.morse-lamp-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.morse-lamp {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9ca3af;
+  border: 1.5px solid #4b5563;
+  display: inline-block;
+  transition: background-color 0.05s, box-shadow 0.05s;
+}
+
+.morse-lamp.lit {
+  background: #22c55e;
+  border-color: #15803d;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.85);
+}
+
+.morse-ctrl-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.morse-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.morse-chip {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 68px;
+  padding: 6px 10px;
+  background: #fdfbf6;
+  border: 1px solid var(--rule-strong);
+  transition: background-color 0.08s, border-color 0.08s;
+}
+
+.morse-chip.sounding {
+  background: var(--green-bg);
+  border-color: var(--green);
+}
+
+.mc-idx {
+  font-size: 10px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.mc-dots {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.08em;
+}
+
+.morse-raw-line {
+  font-size: 12.5px;
+  color: var(--ink-sub);
+  margin-bottom: 8px;
+  word-break: break-all;
+}
+
+.morse-hint-note {
+  margin: 0;
+  font-size: 13.2px;
+  color: var(--ink-sub);
+}
+
+.morse-ref-section {
+  margin-bottom: 14px;
+}
+
+.morse-ref-box {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+}
+
+.morse-ref-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.morse-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 6px;
+}
+
+.mref-cell {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: #fdfbf6;
+  border: 1px solid var(--rule);
+  font-size: 12.5px;
+}
+
+.mref-cell strong {
+  color: var(--seal-red);
+}
+
+.mref-cell span {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.slider-box {
+  padding: 12px 14px;
+  background: var(--paper-warm);
+  border: 1px solid var(--rule);
+}
+
+.slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.slider-box input[type="range"] {
+  width: 100%;
+  accent-color: var(--seal-red);
+  cursor: pointer;
+}
+
+.audio-decode-status {
+  padding: 12px 14px;
+  background: var(--paper-tint);
+  border-left: 3px solid var(--rule-strong);
+  font-size: 13.8px;
+  color: var(--ink-sub);
+  margin-bottom: 14px;
+}
+
+.audio-decode-status.locked {
+  background: var(--green-bg);
+  border-left-color: var(--green);
+  color: #134a30;
+}
+
+.audio-bench-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ==================== 捌：夜间异常自查与《06:30 守夜处置指引》 ==================== */
+.proto-groups-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.proto-group {
+  border: 1px solid var(--rule-strong);
+  background: #fdfbf6;
+  padding: 12px 16px 14px;
+  margin: 0;
+}
+
+.proto-group legend {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--seal-red);
+  padding: 0 8px;
+}
+
+.proto-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proto-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px dashed rgba(180, 165, 140, 0.45);
+}
+
+.proto-check-row:last-child {
+  border-bottom: none;
+}
+
+.proto-check-row:hover {
+  background: var(--paper-warm);
+}
+
+.proto-check-row input[type="checkbox"] {
+  margin-top: 4px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--seal-red);
+  flex-shrink: 0;
+}
+
+.proto-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.proto-receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 2px solid var(--seal-red);
+}
+
+.proto-serial {
+  font-size: 12px;
+  color: var(--seal-red);
+}
+
+.proto-receipt-head h4 {
+  margin: 3px 0 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.proto-steps {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-sub);
+  font-size: 14.2px;
+}
+
+.proto-steps li {
+  margin-bottom: 9px;
+}
+
 /* ==================== 宣纸文末页脚 ==================== */
 .folio-footer {
   border-top: 1px solid var(--rule-strong);
@@ -1769,6 +2493,12 @@ code {
   .personnel-entry {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+  .chron-grid,
+  .artifact-stage,
+  .audio-controls-grid,
+  .audio-controls-grid.three-cols {
+    grid-template-columns: 1fr;
   }
   .de-left {
     flex-direction: row;
@@ -1939,6 +2669,21 @@ code {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+  .artifact-folio,
+  .audio-bench-shell {
+    padding: 14px 12px 16px;
+  }
+  .proto-action-bar .ink-btn,
+  .audio-bench-btns .ink-btn,
+  .audio-bench-foot .ink-btn,
+  .artifact-jump-row .ink-btn {
+    width: 100%;
+    text-align: center;
+  }
+  .lowtide-notice-inner {
+    padding: 7px 14px;
+    font-size: 12px;
   }
   .footer-right {
     text-align: left;

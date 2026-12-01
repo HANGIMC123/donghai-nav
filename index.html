@@ -6,7 +6,8 @@
   <title>镇魔司 · 东海署｜0717 异常管控与档案卷宗平台</title>
   <meta name="description" content="原创中式模拟恐怖《东海理工学院异常档案 · 第十七号坐标系》红头宣纸档案库（纯属艺术虚构）。" />
   <link rel="icon" href="./assets/logo_zhenmosi_donghai.png" type="image/png" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./handwriting_fonts.css?v=315" />
+  <link rel="stylesheet" href="./styles.css?v=315" />
 </head>
 <body>
   <!-- 顶部密级与时间校验眉栏 -->
@@ -15,7 +16,7 @@
       <div class="strip-left">
         <span class="sec-stamp">绝密 ★ 0717</span>
         <span class="shield-note" title="镇魔司东海署具备特级屏蔽规制，暂不受异常侵蚀，署徽永久蓝态锁定">
-          <i class="blue-dot"></i>屏蔽常驻有效 · 署徽蓝态锁定
+          <i class="blue-dot"></i><span id="shieldStatusText">屏蔽常驻有效 · 署徽蓝态锁定</span>
         </span>
       </div>
       <div class="strip-right mono-num">
@@ -24,6 +25,7 @@
         <span>距 06:30 校验 <strong id="countdown0630">--:--:--</strong></span>
         <span class="sep hide-xs">/</span>
         <span id="globalRingStatus" class="ring-status-text">内环节点 <strong id="headerNodeCount">16 / 16</strong></span>
+        <button id="btnLowTideDrill" class="strip-drill-btn" type="button" title="演练现实凌晨 02:00–04:00 低潮期站点静默监测态势">02:14 低潮演练</button>
       </div>
     </div>
   </div>
@@ -50,32 +52,49 @@
     <div class="red-double-rule" aria-hidden="true"></div>
   </header>
 
-  <!-- 吸顶公文目录分栏导航（手机端单行顺滑横滑） -->
+  <!-- 吸顶公文目录分栏导航（9 栏单行排布 · 口令检索永久置末 · 手机端顺滑横滑） -->
   <nav class="ledger-nav" aria-label="卷宗总目导航">
     <div class="nav-inner">
       <button class="nav-tab active" data-tab="overview" type="button">
         <span class="nav-num">壹</span>署务总览
       </button>
+      <button class="nav-tab" data-tab="timeline" type="button">
+        <span class="nav-num">贰</span>编年总卷
+      </button>
       <button class="nav-tab" data-tab="dossiers" type="button">
-        <span class="nav-num">贰</span>异常卷宗
+        <span class="nav-num">叁</span>异常卷宗
         <span class="nav-count" id="dossierTotalBadge">13</span>
       </button>
       <button class="nav-tab" data-tab="topology" type="button">
-        <span class="nav-num">叁</span>双环态势图
+        <span class="nav-num">肆</span>双环态势图
+      </button>
+      <button class="nav-tab" data-tab="evidence" type="button">
+        <span class="nav-num">伍</span>物证鉴真
       </button>
       <button class="nav-tab" data-tab="arsenal" type="button">
-        <span class="nav-num">肆</span>武装规制
+        <span class="nav-num">陆</span>武装规制
       </button>
       <button class="nav-tab" data-tab="personnel" type="button">
-        <span class="nav-num">伍</span>人员编制
+        <span class="nav-num">柒</span>人员编制
         <span class="nav-count" id="personnelTotalBadge">12</span>
       </button>
+      <button class="nav-tab" data-tab="protocol" type="button">
+        <span class="nav-num">捌</span>守夜自查
+      </button>
       <button class="nav-tab" data-tab="terminal" type="button">
-        <span class="nav-num">陆</span>口令检索
+        <span class="nav-num">玖</span>口令检索
         <span class="nav-count red" id="unlockedBadge">0/9</span>
       </button>
     </div>
   </nav>
+
+  <!-- 凌晨 02:00–04:00 现实低潮期静默监测提示眉栏（平时隐藏，严守蓝徽与宣纸底色） -->
+  <div id="lowTideNoticeBar" class="lowtide-notice-bar" hidden>
+    <div class="lowtide-notice-inner">
+      <span class="lt-tag mono-num">02:00–04:00 低潮监测窗口</span>
+      <span>当前正处于古岳溪盆地低潮波动时段：0717 终端 50Hz 屏蔽箱满载运转，镇魔司署徽蓝态稳固；外环 04/05/06/07/09/10/14 七处古闸录得相位微扰，请勿在 06:30:00 校验前解除物理屏蔽或轻信异常导航引导。</span>
+    </div>
+  </div>
 
   <!-- 纯属虚构合规小字眉注 -->
   <div class="fiction-bar">
@@ -117,9 +136,10 @@
 
         <div class="lead-links">
           <button class="ink-btn primary" data-goto="dossiers" type="button">查阅全部 13 宗已知异常正卷</button>
-          <button class="ink-btn" data-goto="topology" type="button">调阅内外双环实测态势图</button>
-          <button class="ink-btn" data-goto="arsenal" type="button">检视武装弹药与多域联合清册</button>
-          <button class="ink-btn" data-goto="personnel" type="button">查阅东海署人员编制花名册</button>
+          <button class="ink-btn" data-goto="timeline" type="button">纵览 1978–2026 表里编年总卷</button>
+          <button class="ink-btn" data-goto="evidence" data-evsub="artifacts" type="button">检视 6 件封存纸质物证原件</button>
+          <button class="ink-btn" data-goto="evidence" data-evsub="audio" type="button">启动声谱与载波鉴真台</button>
+          <button class="ink-btn" data-goto="protocol" type="button">夜间异常自查与 06:30 指引</button>
           <button class="ink-btn" data-goto="terminal" type="button">进入绝密口令检索台</button>
         </div>
       </article>
@@ -202,7 +222,31 @@
       </div>
     </section>
 
-    <!-- ==================== 贰：已知异常卷宗（目录簿 ↔ 行内红头正卷直阅，去弹窗化） ==================== -->
+    <!-- ==================== 贰：1978–2026 古岳溪异常表里双轨编年总卷 ==================== -->
+    <section id="tab-timeline" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>1978–2026 古岳溪盆地异常表里双轨编年总卷</h3>
+        <span class="sec-ref">红黑双栏对照四十八年演变因果链 · 点击条目直达关联正卷、经手署员或封存物证</span>
+      </div>
+
+      <div class="filter-strip">
+        <div class="filter-row-group">
+          <div class="filter-line" id="chronicleEraGroup">
+            <span class="fl-name">时期</span>
+            <button class="f-tab active" data-cera="ALL" type="button">全部年代（1978–2026）</button>
+            <button class="f-tab" data-cera="origin" type="button">1978–1999 建校与源起</button>
+            <button class="f-tab" data-cera="spill" type="button">2005–2012 破墙与城区外溢</button>
+            <button class="f-tab" data-cera="city" type="button">2014–2017 全城笼罩与广电劫持</button>
+            <button class="f-tab" data-cera="modern" type="button">2026 民用微观渗透</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="chronicleCountNote" class="registry-summary-line"></div>
+      <div id="chronicleList" class="chronicle-ledger"></div>
+    </section>
+
+    <!-- ==================== 叁：已知异常卷宗（目录簿 ↔ 行内红头正卷直阅，去弹窗化） ==================== -->
     <section id="tab-dossiers" class="tab-panel">
       <!-- 视图 A：卷宗索引目录簿 -->
       <div id="dossierListView">
@@ -366,7 +410,78 @@
       </div>
     </section>
 
-    <!-- ==================== 肆：制式军工、多域联合打击与镇煞装备清册 ==================== -->
+    <!-- ==================== 伍：0717 物证影印图录与声谱载波鉴真台 ==================== -->
+    <section id="tab-evidence" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>镇魔司东海署 · 封存纸质物证原件图录 × 声谱与载波鉴真台</h3>
+        <div class="ring-switch">
+          <button class="ring-tab ev-sub-tab active" data-evsub="artifacts" type="button">一、封存纸质物证原件（6 件）</button>
+          <button class="ring-tab ev-sub-tab" data-evsub="audio" type="button">二、声谱与无线电鉴真台（3 组）</button>
+        </div>
+      </div>
+
+      <!-- 子页一：高写实纸质物证影印件图录 -->
+      <div id="ev-sub-artifacts" class="ring-view active">
+        <p class="desk-intro">
+          以下收录本署物证室 1999—2017 年间依法查扣或密移封存之 <strong>6 件核心实物纸质原件</strong>（均按 240dpi 平板原貌扫描，保留原始折痕、热敏断针、印泥缺墨、冷凝水渍与湖底细泥痕迹）。点击任意证物「放大细勘原件」可展开整幅审阅，字里行间留存多项机要检索索引。
+        </p>
+        <div id="artifactsGallery" class="artifacts-gallery"></div>
+      </div>
+
+      <!-- 子页二：双踪示波器调频锁相 × 摩斯电码解调台 -->
+      <div id="ev-sub-audio" class="ring-view">
+        <div class="audio-bench-shell">
+          <div class="audio-bench-top">
+            <div class="filter-line" id="audioSampleTabs"></div>
+            <div class="audio-bench-btns">
+              <button id="btnPlayForensicAudio" class="ink-btn primary" type="button">▶ 开启实时调谐监听</button>
+              <button id="btnResetTuneKnobs" class="ink-btn" type="button">重置调谐旋钮</button>
+            </div>
+          </div>
+
+          <div id="audioSampleHead" class="audio-sample-head"></div>
+
+          <figure class="blueprint-frame audio-scope-frame">
+            <canvas id="audioSpectrogramCanvas" width="960" height="360"></canvas>
+          </figure>
+
+          <!-- 实时波形吻合度计量条 -->
+          <div class="match-meter-bar">
+            <div class="match-meter-top">
+              <span>波形吻合度（锁相门限 88.0% / 完全锁定 96.0%）</span>
+              <strong id="matchMeterPct" class="mono-num">0.0%</strong>
+            </div>
+            <div class="match-meter-track">
+              <div class="match-thresh-mark" style="left:88%;" title="88% 基本符合门限"></div>
+              <div class="match-thresh-mark full" style="left:96%;" title="96% 完全锁定"></div>
+              <div id="matchMeterFill" class="match-meter-fill" style="width:0%;"></div>
+            </div>
+            <div id="matchMeterState" class="match-state-tag">未锁定（继续调节频率 / 振幅 / 相位贴合琥珀参考波）</div>
+          </div>
+
+          <div id="audioControlsGrid" class="audio-controls-grid three-cols"></div>
+
+          <!-- 锁相后解调输出的真实摩斯密码区 -->
+          <div id="morseOutputBox" class="morse-output-box"></div>
+
+          <!-- 可折叠《0717 国际摩斯电码对照表》（供手动逐字破译，绝不直接剧透） -->
+          <div class="morse-ref-section">
+            <button id="btnToggleMorseRef" class="text-link-btn" type="button">展开《0717 国际摩斯电码对照表》</button>
+            <div id="morseRefBox" class="morse-ref-box" hidden>
+              <div class="morse-ref-note">国际通用 ITU-R 摩斯电码标准（· 为短点，— 为长划；解出字符后直接前往「玖 · 口令检索」输入验证）：</div>
+              <div id="morseRefGrid" class="morse-ref-grid"></div>
+            </div>
+          </div>
+
+          <div class="audio-bench-foot">
+            <button id="btnAudioJumpDossier" class="ink-btn primary" type="button">查阅本信道关联红头正卷 →</button>
+            <button id="btnAudioGotoTerminal" class="ink-btn" type="button">前往「玖 · 口令检索」验证译文 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 陆：制式军工、多域联合打击与镇煞装备清册 ==================== -->
     <section id="tab-arsenal" class="tab-panel">
       <div class="sec-title-bar">
         <h3>镇魔司东海署 · 制式轻重武装、多域联合打击与特种镇煞装备清册</h3>
@@ -455,7 +570,34 @@
       </article>
     </section>
 
-    <!-- ==================== 陆：绝密口令检索台（永久置末 · 宣纸台账检索样式） ==================== -->
+    <!-- ==================== 捌：东海夜间异常自查与《06:30 守夜处置指引》 ==================== -->
+    <section id="tab-protocol" class="tab-panel">
+      <div class="sec-title-bar">
+        <h3>东海夜间异常涉险自查与《06:30 守夜处置指引》</h3>
+        <span class="sec-ref">依历次实勘血训与民情监测案例编订 · 纯前端本地推演，不上传任何记录</span>
+      </div>
+
+      <blockquote class="official-redline">
+        <strong>【0717 基层脱险总则】</strong>
+        普通市民与在读师生不具备军用热成像与特种镇煞装备。遭遇凌晨 <code>02:00–04:00</code> 低潮异常时，核心原则只有一条：<strong>不核实、不争辩、不跟随异常算法重算，以最朴素的物理切断手段静守至清晨 06:30:00 全局校验完成</strong>。请按现场所见勾选下方条目，生成对应处置回执。
+      </blockquote>
+
+      <div id="protocolGroupsWrap" class="proto-groups-wrap"></div>
+
+      <div class="proto-action-bar">
+        <button id="btnEvaluateProtocol" class="ink-btn primary" type="button">生成 0717 现场脱险处置单</button>
+        <button id="btnResetProtocol" class="ink-btn" type="button">重置全部勾选</button>
+      </div>
+
+      <div id="protocolOutput" class="decrypted-folio">
+        <div class="empty-folio-note">
+          <div class="mono-num">【0717 脱险规程引擎就绪】</div>
+          <p>请勾选上方所处环境、物理体征或电子终端异象，点击「生成 0717 现场脱险处置单」即刻输出针对性避险指令与历史先例索引。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 玖：绝密口令检索台（永久置末 · 宣纸台账检索样式） ==================== -->
     <section id="tab-terminal" class="tab-panel">
       <div class="sec-title-bar">
         <h3>0717 机要卷宗口令检索与脱密残档显影台</h3>
@@ -518,7 +660,8 @@
     </div>
   </footer>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=315"></script>
+  <script src="./archive_extensions.js?v=315"></script>
+  <script src="./app.js?v=315"></script>
 </body>
 </html>
