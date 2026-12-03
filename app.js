@@ -265,6 +265,40 @@
     }
 
     if (list.length === 0) {
+      const normQ = normalizeCode(state.searchText);
+      const secMatch = normQ
+        ? (DATA.secrets || []).find((s) =>
+            (s.aliases || []).some((al) => normalizeCode(al) === normQ)
+          )
+        : null;
+      if (secMatch) {
+        listEl.innerHTML = `
+          <div style="padding:22px 20px;border:1px solid rgba(154,28,28,0.35);background:rgba(154,28,28,0.04);border-radius:4px;text-align:left;">
+            <div class="mono-num" style="color:var(--crimson,#9a1c1c);font-weight:700;font-size:13px;margin-bottom:6px;">
+              【命中 0717 机要口令索引 · 已入库】
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--ink,#1f1c18);margin-bottom:8px;">
+              ${escapeHtml(secMatch.title)}
+            </div>
+            <p style="margin:0 0 14px;color:var(--ink-muted,#5a5248);font-size:13.5px;line-height:1.7;">
+              常规异常卷宗总目未列该条目；系统已于「玖 · 口令检索」机要库核验到对应加密回执，点击下方按钮立即显影原文并归入本地台账。
+            </p>
+            <button type="button" class="ink-btn primary" id="btnJumpSecretFromDossier">
+              直达「玖 · 口令检索」显影原件 →
+            </button>
+          </div>`;
+        const jumpSecBtn = $("btnJumpSecretFromDossier");
+        if (jumpSecBtn) {
+          jumpSecBtn.addEventListener("click", () => {
+            switchTab("terminal");
+            const codeInp = $("codeInput");
+            if (codeInp) codeInp.value = state.searchText.trim();
+            handleDecrypt();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        return;
+      }
       listEl.innerHTML = `
         <div style="padding:28px 8px;color:var(--ink-muted);text-align:center;">
           未检索到匹配卷宗，请清空搜索词或重置序列与控态筛选。
