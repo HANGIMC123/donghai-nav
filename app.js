@@ -10,7 +10,7 @@
 
   const DATA = window.ZMS_DATA;
   if (!DATA) {
-    console.error("ZMS_DATA 未加载，请检查 data.js 路径。");
+    console.error("ZMS_DATA未加载，请检查data.js路径。");
     return;
   }
 
@@ -214,7 +214,7 @@
           <td data-label="涉案时间" class="mono-num" style="white-space:nowrap;">${escapeHtml(row.date)}</td>
           <td data-label="表层公开机构与文号"><span class="doc-num-mono">${escapeHtml(row.publicDoc)}</span></td>
           <td data-label="对外公开解释口径">${escapeHtml(row.publicText)}</td>
-          <td data-label="0717 绝密卷宗与真相">
+          <td data-label="0717绝密卷宗与真相">
             <button type="button" class="text-link-btn" style="padding-left:0;margin-bottom:4px;" data-open-dossier="${escapeHtml(row.dossierId)}">
               ${escapeHtml(row.secretRef)}（查阅正卷 →）
             </button>
@@ -261,7 +261,7 @@
     });
 
     if (countNote) {
-      countNote.textContent = `当前目录簿共收录 ${list.length} / ${DATA.dossiers.length} 宗镇魔司东海署已知异常卷宗`;
+      countNote.textContent = `当前目录簿共收录${list.length}/${DATA.dossiers.length}宗镇魔司东海署已知异常卷宗`;
     }
 
     if (list.length === 0) {
@@ -275,7 +275,7 @@
         listEl.innerHTML = `
           <div style="padding:22px 20px;border:1px solid rgba(154,28,28,0.35);background:rgba(154,28,28,0.04);border-radius:4px;text-align:left;">
             <div class="mono-num" style="color:var(--crimson,#9a1c1c);font-weight:700;font-size:13px;margin-bottom:6px;">
-              【命中 0717 机要口令索引 · 已入库】
+              【命中0717机要口令索引 · 已入库】
             </div>
             <div style="font-size:15px;font-weight:700;color:var(--ink,#1f1c18);margin-bottom:8px;">
               ${escapeHtml(secMatch.title)}
@@ -370,7 +370,7 @@
     const ringJumpHtml = d.relatedRing
       ? `<div style="margin-top:20px;display:flex;justify-content:flex-end;">
            <button type="button" class="ink-btn primary" id="docJumpRingBtn">
-             在${d.relatedRing === "inner" ? "内环 16+1 测绘坐标系" : "外环 16 处古水闸声纳网"}中查看位置 →
+             在${d.relatedRing === "inner" ? "内环16+1测绘坐标系" : "外环16处古水闸声纳网"}中查看位置 →
            </button>
          </div>`
       : "";
@@ -406,7 +406,7 @@
           <p>${escapeHtml(d.publicCover.text)}</p>
         </div>
         <div class="dual-col secret">
-          <h4>里层 0717 绝密实勘真相</h4>
+          <h4>里层0717绝密实勘真相</h4>
           <p>${escapeHtml(d.secretTruth)}</p>
         </div>
       </div>
@@ -609,16 +609,16 @@
     const isAnom = target.id === "岳泳馆";
     titleEl.textContent = isAnom ? "明月湖 / 第十七号坐标系【岳泳馆】" : target.id;
     metaEl.textContent = isAnom
-      ? `逻辑坐标 (${target.x}, ${target.y}) · 深度 -12.0m · 特征冷核 4.1℃`
+      ? `逻辑坐标 (${target.x}, ${target.y}) · 深度-12.0m · 特征冷核4.1℃`
       : `逻辑坐标 (${target.x}, ${target.y}) · 开放时间：${target.hours}`;
 
     bodyEl.innerHTML = `
       <div class="side-note-block">
-        <strong>校园常规登记信息（map.txt 备案）</strong>
+        <strong>校园常规登记信息（map.txt备案）</strong>
         <div>${escapeHtml(target.surface)}</div>
       </div>
       <div class="side-anom-note">
-        <strong style="display:block;margin-bottom:3px;color:var(--seal-red);">0717 异常监测实勘记录</strong>
+        <strong style="display:block;margin-bottom:3px;color:var(--seal-red);">0717异常监测实勘记录</strong>
         ${escapeHtml(target.anomaly)}
       </div>
       ${
@@ -650,21 +650,21 @@
     if (state.driftMode) {
       // 仅东海理工校徽翻红；镇魔司东海署署徽永久蓝态锁定！
       if (crestImg) crestImg.src = "./assets/logo_dhit_red.png";
-      if (crestTitle) crestTitle.textContent = "东海理工学院 · map.txt 异常漂移（02:14 低潮期）";
+      if (crestTitle) crestTitle.textContent = "东海理工学院 · map.txt异常漂移（02:14低潮期）";
       if (crestSub) crestSub.textContent = "登记节点：17（警告：检测到未登记节点【岳泳馆】）｜ 4.1℃ / -12.0m";
       if (toggleBtn) {
         toggleBtn.classList.add("on");
-        toggleBtn.textContent = "02:14 低潮漂移中（点击解除）";
+        toggleBtn.textContent = "02:14低潮漂移中（点击解除）";
       }
       if (cap) cap.classList.add("alert");
-      if (countEl) countEl.textContent = "17 / 16 异常";
+      if (countEl) countEl.textContent = "17 / 16异常";
     } else {
       if (crestImg) crestImg.src = "./assets/logo_dhit_blue.png";
-      if (crestTitle) crestTitle.textContent = "东海理工学院 · map.txt 实测拓扑校验";
-      if (crestSub) crestSub.textContent = "登记节点：16（正常）｜ 基准坐标 DATUM (558,456)";
+      if (crestTitle) crestTitle.textContent = "东海理工学院 · map.txt实测拓扑校验";
+      if (crestSub) crestSub.textContent = "登记节点：16（正常）｜ 基准坐标DATUM (558,456)";
       if (toggleBtn) {
         toggleBtn.classList.remove("on");
-        toggleBtn.textContent = "模拟 02:14 低潮漂移期";
+        toggleBtn.textContent = "模拟02:14低潮漂移期";
       }
       if (cap) cap.classList.remove("alert");
       if (countEl) countEl.textContent = "16 / 16";
@@ -685,7 +685,7 @@
     if (!state.driftMode && startId === endId) {
       state.activePath = null;
       resEl.classList.remove("anom");
-      resEl.textContent = customResetMsg || "起点与终点相同，请选择不同建筑运行 Dijkstra 推演。";
+      resEl.textContent = customResetMsg || "起点与终点相同，请选择不同建筑运行Dijkstra推演。";
       drawInnerMap();
       return;
     }
@@ -699,13 +699,13 @@
     } else if (res.hijacked) {
       resEl.classList.add("anom");
       resEl.innerHTML =
-        `<strong>【02:14 算法劫持告警】</strong>原定终点「${escapeHtml(res.intendedEnd)}」外围生路已遭置为【施工封路】；系统重算<strong>唯一可用最短路径</strong>（${res.dist} 米）：` +
+        `<strong>【02:14算法劫持告警】</strong>原定终点「${escapeHtml(res.intendedEnd)}」外围生路已遭置为【施工封路】；系统重算<strong>唯一可用最短路径</strong>（${res.dist}米）：` +
         `<span class="mono-num">${res.nodes.map(escapeHtml).join(" → ")} (-12.0m)</span>`;
     } else {
       resEl.classList.remove("anom");
       const prefix = customResetMsg ? `${escapeHtml(customResetMsg)} ｜ ` : "";
       resEl.innerHTML =
-        `${prefix}<strong>Dijkstra 最短路径</strong>（总长 <span class="mono-num">${res.dist}m</span> · ${mode === "bike" ? "骑行避开薄弱缝隙" : "步行模式"}）：` +
+        `${prefix}<strong>Dijkstra最短路径</strong>（总长<span class="mono-num">${res.dist}m</span> · ${mode === "bike" ? "骑行避开薄弱缝隙" : "步行模式"}）：` +
         `<span>${res.nodes.map(escapeHtml).join(" → ")}</span>`;
     }
 
@@ -783,7 +783,7 @@
     ctx.fillStyle = state.driftMode ? "rgba(254, 202, 202, 0.88)" : "rgba(191, 226, 252, 0.82)";
     ctx.font = "bold 13px 'Microsoft YaHei', sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(state.driftMode ? "明月湖 · 低温冷核 4.1℃" : "明月湖（DATUM 558,456）", 558, 398);
+    ctx.fillText(state.driftMode ? "明月湖 · 低温冷核4.1℃" : "明月湖（DATUM 558,456）", 558, 398);
     ctx.restore();
 
     const nodeMap = getNodeMap();
@@ -1050,7 +1050,7 @@
       resetBtn.addEventListener("click", () => {
         state.driftMode = false;
         applyDriftUI();
-        calculateAndShowRoute("06:30:00 强制校验已执行，异常缓存已清除");
+        calculateAndShowRoute("06:30:00强制校验已执行，异常缓存已清除");
       });
     }
 
@@ -1117,7 +1117,7 @@
     const bodyEl = $("sluiceBody");
 
     if (titleEl) titleEl.textContent = s.name;
-    if (metaEl) metaEl.textContent = `1978 古水闸序列 #${s.num} ｜ 状态：${s.statusLabel}`;
+    if (metaEl) metaEl.textContent = `1978古水闸序列#${s.num} ｜ 状态：${s.statusLabel}`;
     if (bodyEl) {
       bodyEl.innerHTML = `
         <div class="side-note-block">
@@ -1125,7 +1125,7 @@
           <div>${escapeHtml(s.location)}</div>
         </div>
         <div class="side-anom-note" style="border-left-color:${statusColor(s.status)};background:var(--paper-warm);">
-          <strong style="display:block;margin-bottom:3px;color:var(--ink);">0717 声纳监测与历史处置纪要</strong>
+          <strong style="display:block;margin-bottom:3px;color:var(--ink);">0717声纳监测与历史处置纪要</strong>
           ${escapeHtml(s.detail)}
         </div>
         ${
@@ -1369,7 +1369,7 @@
       <section class="ordnance-chapter">
         <h4 class="chapter-heading">
           <span>${escapeHtml(ch.heading)}</span>
-          <span class="mono-sub">共 ${ch.items.length} 项编目</span>
+          <span class="mono-sub">共${ch.items.length}项编目</span>
         </h4>
         <p class="chapter-sub">${escapeHtml(ch.sub)}</p>
         <div class="ordnance-list">
@@ -1438,13 +1438,13 @@
     const count = state.unlockedCodes.length;
     const prog = $("termProgressText");
     const badge = $("unlockedBadge");
-    if (prog) prog.textContent = `已解封残档：${count} / ${total}`;
+    if (prog) prog.textContent = `已解封残档：${count}/${total}`;
     if (badge) badge.textContent = `${count}/${total}`;
 
     const listEl = $("unlockedList");
     if (listEl) {
       if (count === 0) {
-        listEl.innerHTML = `<div style="padding:12px 4px;color:var(--ink-muted);font-size:13.5px;">尚未解封任何残档。可尝试在上方输入 <code>990417</code>、<code>558456</code> 等口令核验调档。</div>`;
+        listEl.innerHTML = `<div style="padding:12px 4px;color:var(--ink-muted);font-size:13.5px;">尚未解封任何残档。可尝试在上方输入<code>990417</code>、<code>558456</code>等口令核验调档。</div>`;
       } else {
         listEl.innerHTML = state.unlockedCodes
           .map((code) => DATA.secrets.find((s) => s.code === code))
@@ -1500,8 +1500,8 @@
     } else {
       out.innerHTML = `
         <div class="query-denied">
-          <strong>【核验未通过】</strong>0717 机要索引库未命中口令「${escapeHtml(raw)}」。<br/>
-          请核对本署归档卷宗与留存影像记录中之工号（如 <code>990417</code>）、基准坐标（如 <code>558456</code>）等索引码后重试。
+          <strong>【核验未通过】</strong>0717机要索引库未命中口令「${escapeHtml(raw)}」。<br/>
+          请核对本署归档卷宗与留存影像记录中之工号（如<code>990417</code>）、基准坐标（如<code>558456</code>）等索引码后重试。
         </div>`;
     }
   }
@@ -1535,7 +1535,7 @@
           out.innerHTML = `
             <div class="empty-folio-note">
               <div class="mono-num">【本地台账已清空 · 屏蔽层蓝态正常】</div>
-              <p>请在上方输入检索口令（如 990417、558456 等）重新核验并调取脱密残档。</p>
+              <p>请在上方输入检索口令（如990417、558456等）重新核验并调取脱密残档。</p>
             </div>`;
         }
       });
@@ -1577,7 +1577,7 @@
     });
 
     if (countNote) {
-      countNote.textContent = `当前花名册共显示 ${list.length} / ${all.length} 名东海署核心署员及涉密关联人员`;
+      countNote.textContent = `当前花名册共显示${list.length}/${all.length}名东海署核心署员及涉密关联人员`;
     }
 
     if (list.length === 0) {

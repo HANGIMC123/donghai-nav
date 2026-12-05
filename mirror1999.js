@@ -30,18 +30,18 @@
     { id: 1,  name: "中心广场", cat: "GATE",     x: 520,  y: 585, hours: "全天开放",     tags: "地标,雕塑,集合点",               desc: "校园核心文化广场，设有升旗台、喷泉与休憩长椅，大型社团活动与毕业合影热门地点。" },
     { id: 2,  name: "行政楼",   cat: "SERVICE",  x: 320,  y: 620, hours: "08:00 - 17:30", tags: "教务处,一卡通,自助打印",         desc: "学校综合行政办公大楼，一楼设有师生一站式服务大厅、成绩单自助打印与一卡通补办窗口。" },
     { id: 3,  name: "教学楼1",  cat: "TEACHING", x: 180,  y: 470, hours: "06:30 - 22:30", tags: "多媒体教室,通识课,饮水机",       desc: "西区一号公共教学楼，主要承担公共基础课与通识课程，一层配备宽敞自习空间。" },
-    { id: 4,  name: "教学楼2",  cat: "TEACHING", x: 175,  y: 295, hours: "06:30 - 22:30", tags: "机房,专业课,空调",               desc: "西区二号教学楼，配备高标准计算机公共机房、语音室与智慧互动教室（302 机房位于三层北侧）。" },
-    { id: 5,  name: "教学楼3",  cat: "TEACHING", x: 335,  y: 195, hours: "06:30 - 22:30", tags: "阶梯教室,报告厅,学术讲座",       desc: "北区三号教学楼，拥有多间大型阶梯教室及 500 人学术报告厅，常年举办名师讲座。" },
+    { id: 4,  name: "教学楼2",  cat: "TEACHING", x: 175,  y: 295, hours: "06:30 - 22:30", tags: "机房,专业课,空调",               desc: "西区二号教学楼，配备高标准计算机公共机房、语音室与智慧互动教室（302机房位于三层北侧）。" },
+    { id: 5,  name: "教学楼3",  cat: "TEACHING", x: 335,  y: 195, hours: "06:30 - 22:30", tags: "阶梯教室,报告厅,学术讲座",       desc: "北区三号教学楼，拥有多间大型阶梯教室及500人学术报告厅，常年举办名师讲座。" },
     { id: 6,  name: "实验楼",   cat: "TEACHING", x: 355,  y: 365, hours: "07:30 - 21:30", tags: "物理实验,创新工坊,计算机实验",   desc: "综合教学与科研实验中心，涵盖大学物理、电子电路、水文声学与软件工程实验室。" },
     { id: 7,  name: "图书馆",   cat: "LIBRARY",  x: 555,  y: 310, hours: "07:00 - 22:30", tags: "藏书阅览,静音自习,研讨间",       desc: "临明月湖而建的现代化图书馆，馆藏纸质图书丰富，提供预约制研讨间与自习阅览区。" },
     { id: 8,  name: "第一食堂", cat: "DINING",   x: 740,  y: 355, hours: "06:30 - 20:30", tags: "大众套餐,面食,轻食茶座",         desc: "校园历史最悠久的人气食堂，一楼供应平价大众快餐，二楼汇聚各地特色面食与饮品。" },
     { id: 9,  name: "第二食堂", cat: "DINING",   x: 765,  y: 215, hours: "06:30 - 21:00", tags: "清真窗口,风味砂锅,瓦罐汤",       desc: "环境明净的二层餐厅，设有独立清真餐厅、烧腊窗口、铁板烧及营养自选区。" },
-    { id: 10, name: "第三食堂", cat: "DINING",   x: 960,  y: 175, hours: "06:30 - 23:00", tags: "美食城,夜宵窗口,水果饮品",       desc: "紧邻东区学生公寓的美食广场，品类最丰富，夜间开放至 23:00 供应热腾腾的夜宵。" },
-    { id: 11, name: "宿舍1",    cat: "DORM",     x: 945,  y: 330, hours: "全天门禁",     tags: "本科公寓,收发室,便利店",         desc: "东区本科生 1-4 号公寓楼群，楼下配备 24 小时便利店、自助洗衣房与校内收发站。" },
-    { id: 12, name: "宿舍2",    cat: "DORM",     x: 1060, y: 265, hours: "全天门禁",     tags: "高年级公寓,车棚,通宵自习室",     desc: "东区高年级及研究生 5-8 号公寓楼群，配有独立阳台、地下车棚与楼栋通宵研讨室。" },
-    { id: 13, name: "体育馆",   cat: "SPORTS",   x: 845,  y: 555, hours: "08:00 - 22:00", tags: "篮球,羽毛球,健身房,操场",       desc: "大型综合室内体育场馆，毗邻 400 米标准田径场，内设篮球馆、羽毛球馆与乒乓球室。" },
-    { id: 14, name: "校医院",   cat: "SERVICE",  x: 690,  y: 650, hours: "24小时急诊",   tags: "急诊,全科门诊,体检,药房",       desc: "校园医疗卫生服务中心，提供 24 小时值班急诊、医保定点门诊与校内急救响应。" },
-    { id: 15, name: "游泳馆",   cat: "SPORTS",   x: 995,  y: 630, hours: "10:00 - 21:30", tags: "恒温泳池,标准赛道,储物柜",       desc: "标准 50 米 8 泳道室内恒温游泳馆，水质循环过滤，须凭校园卡于开放时段入场。" }
+    { id: 10, name: "第三食堂", cat: "DINING",   x: 960,  y: 175, hours: "06:30 - 23:00", tags: "美食城,夜宵窗口,水果饮品",       desc: "紧邻东区学生公寓的美食广场，品类最丰富，夜间开放至23:00供应热腾腾的夜宵。" },
+    { id: 11, name: "宿舍1",    cat: "DORM",     x: 945,  y: 330, hours: "全天门禁",     tags: "本科公寓,收发室,便利店",         desc: "东区本科生1-4号公寓楼群，楼下配备24小时便利店、自助洗衣房与校内收发站。" },
+    { id: 12, name: "宿舍2",    cat: "DORM",     x: 1060, y: 265, hours: "全天门禁",     tags: "高年级公寓,车棚,通宵自习室",     desc: "东区高年级及研究生5-8号公寓楼群，配有独立阳台、地下车棚与楼栋通宵研讨室。" },
+    { id: 13, name: "体育馆",   cat: "SPORTS",   x: 845,  y: 555, hours: "08:00 - 22:00", tags: "篮球,羽毛球,健身房,操场",       desc: "大型综合室内体育场馆，毗邻400米标准田径场，内设篮球馆、羽毛球馆与乒乓球室。" },
+    { id: 14, name: "校医院",   cat: "SERVICE",  x: 690,  y: 650, hours: "24小时急诊",   tags: "急诊,全科门诊,体检,药房",       desc: "校园医疗卫生服务中心，提供24小时值班急诊、医保定点门诊与校内急救响应。" },
+    { id: 15, name: "游泳馆",   cat: "SPORTS",   x: 995,  y: 630, hours: "10:00 - 21:30", tags: "恒温泳池,标准赛道,储物柜",       desc: "标准50米8泳道室内恒温游泳馆，水质循环过滤，须凭校园卡于开放时段入场。" }
   ];
 
   /* 02:14 浮现的第 17 号未登记节点：明月湖底岳泳馆 */
@@ -52,8 +52,8 @@
     x: 558,
     y: 456,
     hours: "02:00 - 04:00",
-    tags: "4.1℃,未登记,水下 -12.0m,990417",
-    desc: "【数据覆盖告警】原始 map.txt 无此登记项。坐标锁定明月湖正中水下 -12.0 米古岳溪旧水库沉井处，恒温 4.1℃。末行保存签名为操作员 990417。"
+    tags: "4.1℃,未登记,水下-12.0m,990417",
+    desc: "【数据覆盖告警】原始map.txt无此登记项。坐标锁定明月湖正中水下-12.0米古岳溪旧水库沉井处，恒温4.1℃。末行保存签名为操作员990417。"
   };
 
   /* 严格源自 map.txt 的 31 条实测道路 */
@@ -327,7 +327,7 @@
           {
             fromIdx: startId,
             toIdx: 1,
-            road: { dist: 140, name: "迎宾大道（02:14 强制放行）", shaded: true, bike: false },
+            road: { dist: 140, name: "迎宾大道（02:14强制放行）", shaded: true, bike: false },
             direction: getDirectionText(mState.locations[startId], mState.locations[1])
           }
         ],
@@ -369,7 +369,7 @@
       if (res) {
         const sName = mState.locations[mState.startId].name;
         const eName = mState.locations[mState.endId].name;
-        pushLog(`路径规划完成：${sName} → ${eName}（全长 ${res.totalDist} 米，约 ${Math.ceil(res.estSec / 60)} 分钟）`, false);
+        pushLog(`路径规划完成：${sName} → ${eName}（全长${res.totalDist}米，约${Math.ceil(res.estSec / 60)}分钟）`, false);
       } else {
         pushLog("当前道路封控条件下无可达路径，请切换出行策略或于「校园管理」解除封路。", true);
       }
@@ -396,7 +396,7 @@
     mState.roads.forEach((r) => { r.blocked = false; });
     mState.hijackRunning = true;
     mState.activeRoute = runDijkstra(mState.startId, mState.endId, "SHORTEST_WALK");
-    pushLog("启动 02:14 路径推演：正在读取 map.txt 实时路况...", true);
+    pushLog("启动02:14路径推演：正在读取map.txt实时路况...", true);
     renderRoadsManageList();
     renderRouteSummary();
 
@@ -421,7 +421,7 @@
       mState.hijackRunning = false;
       mState.activeRoute = buildHijackedLakeRoute(mState.startId);
       mState.selectedNodeId = 16;
-      pushLog("【终点覆写】常规逃离路线均已封阻，目标强制锁定：岳泳馆 DATUM (558,456) · 水下 -12.0m", true);
+      pushLog("【终点覆写】常规逃离路线均已封阻，目标强制锁定：岳泳馆DATUM (558,456) · 水下-12.0m", true);
       renderRouteSummary();
       renderPlaceList();
       renderPlaceInspector();
@@ -438,9 +438,9 @@
     mState.openMenu = null;
 
     if (mState.anomalyMode) {
-      pushLog("========== 切入 1999-11-20 02:14 断电只读镜像 ==========", true);
-      pushLog("电源监测异常：主板供电 0.00V，进程仍由操作员 990417 维持活动。", true);
-      pushLog("校验告警：检测到未登记第 17 号节点【岳泳馆】(558, 456)。", true);
+      pushLog("========== 切入1999-11-20 02:14断电只读镜像 ==========", true);
+      pushLog("电源监测异常：主板供电0.00V，进程仍由操作员990417维持活动。", true);
+      pushLog("校验告警：检测到未登记第17号节点【岳泳馆】(558, 456)。", true);
       mState.selectedNodeId = 16;
       if (mState.editMode) {
         startGhostEditing();
@@ -453,7 +453,7 @@
       mState.selectedNodeId = 7;
       mState.startId = 0;
       mState.endId = 7;
-      pushLog("[06:30:00] 强制校验完成：map.txt 已还原 16 节点 / 31 路基准快照，供电恢复 AC 220V。", false);
+      pushLog("[06:30:00] 强制校验完成：map.txt已还原16节点 / 31路基准快照，供电恢复AC 220V。", false);
       calculateRoute(false);
     }
 
@@ -509,7 +509,7 @@
       updateSimHint();
       pushLog(
         mState.activeRoute.isHijacked
-          ? "启动 02:14 路径模拟：行进信标正沿湖心木栈道向水下 -12.0m 延伸..."
+          ? "启动02:14路径模拟：行进信标正沿湖心木栈道向水下-12.0m延伸..."
           : "启动实时步行模拟演示。",
         mState.activeRoute.isHijacked
       );
@@ -534,7 +534,7 @@
     if (mState.simProgress >= 0.999) {
       const lastLoc = getLocationById(route.nodePath[route.nodePath.length - 1]);
       mState.simHint = route.isHijacked
-        ? `已抵达【${lastLoc.name}】DATUM (558,456) · 水温 4.1℃ · 信号终止`
+        ? `已抵达【${lastLoc.name}】DATUM (558,456) · 水温4.1℃ · 信号终止`
         : `已到达终点：${lastLoc.name}`;
       return;
     }
@@ -546,8 +546,8 @@
         const remain = Math.max(0, Math.round(route.totalDist - targetDist));
         const toLoc = getLocationById(st.toIdx);
         mState.simHint = st.road.underwater
-          ? `正在沿【${st.road.name}】${st.direction}前往 ${toLoc.name}（水温 4.1℃，剩余 ${remain}m）`
-          : `正在沿【${st.road.name}】${st.direction}前往 ${toLoc.name}（剩余约 ${remain} 米）`;
+          ? `正在沿【${st.road.name}】${st.direction}前往${toLoc.name}（水温4.1℃，剩余${remain}m）`
+          : `正在沿【${st.road.name}】${st.direction}前往${toLoc.name}（剩余约${remain}米）`;
         return;
       }
       acc += st.road.dist;
@@ -777,7 +777,7 @@
     // 地图左上角校园题名水印
     ctx.font = "bold 19px 'Microsoft YaHei', SimHei, sans-serif";
     ctx.fillStyle = anom ? "rgba(138, 24, 24, 0.78)" : "rgba(62, 118, 80, 0.72)";
-    ctx.fillText(anom ? "智慧校园电子导览图 [02:14 异常镜像]" : "智慧校园电子导览图", 66, 78);
+    ctx.fillText(anom ? "智慧校园电子导览图 [02:14异常镜像]" : "智慧校园电子导览图", 66, 78);
     ctx.font = "11px Consolas, monospace";
     ctx.fillStyle = anom ? "rgba(120, 32, 32, 0.7)" : "rgba(95, 138, 108, 0.72)";
     ctx.fillText(
@@ -1208,7 +1208,7 @@
 
     // 顶部经典橙色编辑模式警示条
     const bannerText = mState.anomalyMode
-      ? "【警告：地图编辑模式已由操作员 990417 自主接管 · 正在尝试改写节点坐标】"
+      ? "【警告：地图编辑模式已由操作员990417自主接管 · 正在尝试改写节点坐标】"
       : "【地图编辑模式已开启】左键拖拽建筑可临时调整坐标；在左侧「校园管理」可切换道路施工封路";
     ctx.fillStyle = mState.anomalyMode ? "rgba(180, 42, 16, 0.92)" : "rgba(217, 119, 6, 0.9)";
     ctx.fillRect(38, 38, WORLD_W - 76, 30);
@@ -1330,25 +1330,25 @@
     }
     if (crestTitle) {
       crestTitle.textContent = mState.anomalyMode
-        ? "【低潮异常镜像回放】302 机房 14 号机 · 断电自运行状态"
-        : "教学楼 2 · 302 机房 14 号终端只读磁盘镜像（1999 归档）";
+        ? "【低潮异常镜像回放】302机房14号机 · 断电自运行状态"
+        : "教学楼2 · 302机房14号终端只读磁盘镜像（1999归档）";
     }
     if (crestSub) {
       crestSub.textContent = mState.anomalyMode
-        ? "归档号：DHIT-SEC-1999-1121-302 ｜ 登记节点：17（+1 未登记）｜ 供电：0.00V ｜ 操作员：990417"
-        : "归档号：DHIT-SEC-1999-1121-302 ｜ map.txt 实测：16 建筑 / 31 道路 ｜ 校验基准 06:30";
+        ? "归档号：DHIT-SEC-1999-1121-302 ｜ 登记节点：17（+1未登记）｜ 供电：0.00V ｜ 操作员：990417"
+        : "归档号：DHIT-SEC-1999-1121-302 ｜ map.txt实测：16建筑 / 31道路 ｜ 校验基准06:30";
     }
 
     const btnAnom = $("m99BtnAnomaly");
     if (btnAnom) {
-      btnAnom.textContent = mState.anomalyMode ? "正在运行 02:14 异常镜像（点击重演封路）" : "切入 02:14 异常镜像";
+      btnAnom.textContent = mState.anomalyMode ? "正在运行02:14异常镜像（点击重演封路）" : "切入02:14异常镜像";
     }
 
     const titleText = $("m99TitleText");
     if (titleText) {
       titleText.textContent = mState.anomalyMode
-        ? "智慧校园导航系统 v1.0 — [异常运行 · 操作员 990417 · 0.00V]"
-        : "智慧校园导航系统 v1.0 — [302机房14号机只读镜像 / map.txt]";
+        ? "智慧校园导航系统v1.0 — [异常运行 · 操作员990417 · 0.00V]"
+        : "智慧校园导航系统v1.0 — [302机房14号机只读镜像 / map.txt]";
     }
 
     const appLogo = $("m99AppLogo");
@@ -1357,8 +1357,8 @@
     const appSub = $("m99AppSub");
     if (appSub) {
       appSub.textContent = mState.anomalyMode
-        ? "警告：map.txt 校验失配（17 节点）· 供电 0.00V · DATUM (558,456)"
-        : "16 处校内建筑 · 31 条实测道路 · Dijkstra 路径规划引擎";
+        ? "警告：map.txt校验失配（17节点）· 供电0.00V · DATUM (558,456)"
+        : "16处校内建筑 · 31条实测道路 · Dijkstra路径规划引擎";
     }
 
     const editBtn = $("m99BtnEditMode");
@@ -1420,7 +1420,7 @@
         const cls = st.road.underwater ? "w98-step-item anom" : "w98-step-item";
         return `<li class="${cls}">
           <span class="w98-step-no">${idx + 1}.</span>
-          <span>从 <strong>${esc(fromName)}</strong> 沿【${esc(st.road.name)}】${esc(st.direction)} ${st.road.dist}m → <strong>${esc(toName)}</strong></span>
+          <span>从<strong>${esc(fromName)}</strong> 沿【${esc(st.road.name)}】${esc(st.direction)} ${st.road.dist}m → <strong>${esc(toName)}</strong></span>
         </li>`;
       })
       .join("");
@@ -1431,7 +1431,7 @@
           <strong>${esc(sLoc.name)} → ${esc(eLoc.name)}</strong>
           ${r.isHijacked ? '<span class="w98-badge-err">终点强制覆写</span>' : ""}
         </div>
-        <div class="mono-num w98-route-meta">全长 ${r.totalDist} 米 ｜ 预计 ${mins} 分钟 ｜ 途经 ${r.steps.length} 段</div>
+        <div class="mono-num w98-route-meta">全长${r.totalDist}米 ｜ 预计${mins}分钟 ｜ 途经${r.steps.length}段</div>
       </div>
       ${
         mState.simHint || mState.simulating || mState.simProgress > 0
@@ -1482,11 +1482,11 @@
 
     let extraNote = "";
     if (mState.anomalyMode && loc.id === 4) {
-      extraNote = `<div class="w98-anom-note">【镜像批注】302 机房 14 号终端正处于 0.00V 断电自运行状态，禁止现场强拔电源线。</div>`;
+      extraNote = `<div class="w98-anom-note">【镜像批注】302机房14号终端正处于0.00V断电自运行状态，禁止现场强拔电源线。</div>`;
     } else if (mState.anomalyMode && loc.id === 15) {
       extraNote = `<div class="w98-anom-note">【镜像批注】检测到与湖心坐标 (558,456) 之未登记同名重影节点【岳泳馆】。</div>`;
     } else if (loc.id === 16) {
-      extraNote = `<div class="w98-anom-note">【只读拦截】此节点不存在于 1999 原始基建图纸，请勿在 06:30 校验前沿木栈道靠近湖心。</div>`;
+      extraNote = `<div class="w98-anom-note">【只读拦截】此节点不存在于1999原始基建图纸，请勿在06:30校验前沿木栈道靠近湖心。</div>`;
     }
 
     box.innerHTML = `
@@ -1589,15 +1589,15 @@
       p1.textContent = mState.hijackRunning
         ? "警告：检测到连续道路封锁，算法重算中..."
         : mState.anomalyMode
-        ? "只读镜像异常：点击右上角 × 可检视 1999 异常退出拦截记录"
+        ? "只读镜像异常：点击右上角 × 可检视1999异常退出拦截记录"
         : mState.editMode
         ? "编辑模式：可拖拽地图节点，或点击「校园管理」切换道路封路"
         : "就绪 · 点击地图建筑查看详情，或选择起终点规划路线";
     }
     if (p2) {
       p2.textContent = mState.anomalyMode
-        ? `节点：17（+1 未登记）｜ 封路：${blockedCount}`
-        : `节点：16 / 道路：31${blockedCount ? `（封路 ${blockedCount}）` : ""}`;
+        ? `节点：17（+1未登记）｜ 封路：${blockedCount}`
+        : `节点：16 / 道路：31${blockedCount ? `（封路${blockedCount}）` : ""}`;
     }
     if (p3) {
       p3.textContent = `坐标 (${Math.round(mState.pointerWorld.x)}, ${Math.round(mState.pointerWorld.y)})`;
@@ -1614,7 +1614,7 @@
   function buildRawMapTxtPreview() {
     const lines = [
       "[CAMPUS_MAP_V2]",
-      "# 东海理工学院校园电子地图数据文件 (302机房14号机只读快照)",
+      "#东海理工学院校园电子地图数据文件 (302机房14号机只读快照)",
       "[LOCATIONS]"
     ];
     mState.locations.forEach((n) => {
@@ -1622,7 +1622,7 @@
     });
     if (mState.anomalyMode) {
       lines.push("");
-      lines.push("# >>> 02:14 未登记写入段（已由 0717 镜像只读层拦截）<<<");
+      lines.push("# >>> 02:14未登记写入段（已由0717镜像只读层拦截）<<<");
       lines.push("岳泳馆|UNREGISTERED|558.0|456.0|02:00 - 04:00|4.1℃,-12.0m|OPERATOR=990417");
     }
     lines.push("");
@@ -1630,7 +1630,7 @@
     mState.roads.slice(0, 10).forEach((r) => {
       lines.push(`${mState.locations[r.u].name}|${mState.locations[r.v].name}|${r.dist}|${r.name}|${r.shaded}|${r.bike}|${r.blocked}`);
     });
-    lines.push(`# ... 共计 ${mState.roads.length} 条校园道路记录`);
+    lines.push(`# ... 共计${mState.roads.length}条校园道路记录`);
     return lines.join("\n");
   }
 
@@ -1651,14 +1651,14 @@
       html = `
         <div class="w98-dialog anomaly-dlg" role="dialog" aria-label="系统确认提示">
           <div class="w98-dlg-title">
-            <span>系统提示 — map.txt [操作员 990417]</span>
+            <span>系统提示 — map.txt [操作员990417]</span>
             <button type="button" class="w98-win-btn" data-m99-dlg="close">×</button>
           </div>
           <div class="w98-dlg-body">
             <div class="w98-dlg-icon warn">!</div>
             <div class="w98-dlg-text">
               <div class="w98-dlg-strong">是否永久删除节点【林致远】？</div>
-              <p>节点编号：990417（登记状态：活动）<br/>坐标归属：明月湖 DATUM (558, 456) · 水下 -12.0m</p>
+              <p>节点编号：990417（登记状态：活动）<br/>坐标归属：明月湖DATUM (558, 456) · 水下-12.0m</p>
             </div>
           </div>
           <div class="w98-dlg-foot">
@@ -1677,11 +1677,11 @@
             <div class="w98-dlg-icon err">×</div>
             <div class="w98-dlg-text">
               <div class="w98-dlg-strong">操作被拒绝：权限不足。</div>
-              <p>当前只读镜像会话已被本地断电进程（操作员 <strong>990417</strong>）锁定，常规窗口关闭指令无效。须执行 <strong>06:30:00</strong> 全局校验方可安全退回基准快照。</p>
+              <p>当前只读镜像会话已被本地断电进程（操作员<strong>990417</strong>）锁定，常规窗口关闭指令无效。须执行<strong>06:30:00</strong>全局校验方可安全退回基准快照。</p>
             </div>
           </div>
           <div class="w98-dlg-foot">
-            <button type="button" class="w98-btn primary-w98" data-m99-dlg="do_0630">执行 06:30 强制校验</button>
+            <button type="button" class="w98-btn primary-w98" data-m99-dlg="do_0630">执行06:30强制校验</button>
             <button type="button" class="w98-btn" data-m99-dlg="close">返回镜像</button>
           </div>
         </div>`;
@@ -1689,33 +1689,33 @@
       html = `
         <div class="w98-dialog anomaly-dlg" role="dialog" aria-label="校验回写记录">
           <div class="w98-dlg-title">
-            <span>校验回写 — 06:30:00 自动接管</span>
+            <span>校验回写 — 06:30:00自动接管</span>
             <button type="button" class="w98-win-btn" data-m99-dlg="close">×</button>
           </div>
           <div class="w98-dlg-body">
             <div class="w98-dlg-icon warn">!</div>
             <div class="w98-dlg-text">
               <div class="w98-dlg-strong">无法删除活动操作员自身节点（990417）。</div>
-              <p class="mono-num">ERR_SELF_REF_NODE · 已自动记录至东镇档·讯-002<br/>最后保存操作人：990417 ｜ 状态：等待 06:30 强清复位</p>
+              <p class="mono-num">ERR_SELF_REF_NODE · 已自动记录至东镇档·讯-002<br/>最后保存操作人：990417 ｜ 状态：等待06:30强清复位</p>
             </div>
           </div>
           <div class="w98-dlg-foot">
-            <button type="button" class="w98-btn primary-w98" data-m99-dlg="do_0630">立即完成 06:30 复位</button>
-            <button type="button" class="w98-btn" data-m99-dlg="close">留在 02:14 镜像</button>
+            <button type="button" class="w98-btn primary-w98" data-m99-dlg="do_0630">立即完成06:30复位</button>
+            <button type="button" class="w98-btn" data-m99-dlg="close">留在02:14镜像</button>
           </div>
         </div>`;
     } else if (mState.dialogMode === "normal_close") {
       html = `
         <div class="w98-dialog" role="dialog" aria-label="退出提示">
           <div class="w98-dlg-title">
-            <span>智慧校园导航系统 v1.0</span>
+            <span>智慧校园导航系统v1.0</span>
             <button type="button" class="w98-win-btn" data-m99-dlg="close">×</button>
           </div>
           <div class="w98-dlg-body">
             <div class="w98-dlg-icon info">i</div>
             <div class="w98-dlg-text">
-              <div class="w98-dlg-strong">当前运行于 0717 档案室只读磁盘镜像环境。</div>
-              <p>为防止 302 机房 14 号机磁盘扇区损坏，窗口关闭按钮仅执行基准复位。提示：切入「02:14 异常镜像」后再次点击关闭按钮可复现 1999 异常拦截记录。</p>
+              <div class="w98-dlg-strong">当前运行于0717档案室只读磁盘镜像环境。</div>
+              <p>为防止302机房14号机磁盘扇区损坏，窗口关闭按钮仅执行基准复位。提示：切入「02:14异常镜像」后再次点击关闭按钮可复现1999异常拦截记录。</p>
             </div>
           </div>
           <div class="w98-dlg-foot">
@@ -1727,16 +1727,16 @@
       html = `
         <div class="w98-dialog" role="dialog" aria-label="关于系统">
           <div class="w98-dlg-title">
-            <span>关于《智慧校园导航系统 v1.0》</span>
+            <span>关于《智慧校园导航系统v1.0》</span>
             <button type="button" class="w98-win-btn" data-m99-dlg="close">×</button>
           </div>
           <div class="w98-dlg-body">
             <div class="w98-dlg-icon info">i</div>
             <div class="w98-dlg-text">
-              <div class="w98-dlg-strong">东海理工学院 · 智慧校园导航系统 v1.0</div>
-              <p>编译日期：1999 年 10 月 ｜ 硬件载体：教学楼 2 · 302 机房 14 号机<br/>
-                 校园维护员：林致远（工号 <strong>990417</strong>）<br/>
-                 数据文件：<code>map.txt</code>（16 建筑节点 / 31 条道路 / 每日 06:30 校验）</p>
+              <div class="w98-dlg-strong">东海理工学院 · 智慧校园导航系统v1.0</div>
+              <p>编译日期：1999年10月 ｜ 硬件载体：教学楼2 · 302机房14号机<br/>
+                 校园维护员：林致远（工号<strong>990417</strong>）<br/>
+                 数据文件：<code>map.txt</code>（16建筑节点 / 31条道路 / 每日06:30校验）</p>
             </div>
           </div>
           <div class="w98-dlg-foot">
@@ -1745,7 +1745,7 @@
         </div>`;
     } else if (mState.dialogMode === "maptxt") {
       html = `
-        <div class="w98-dialog wide-dlg" role="dialog" aria-label="查看 map.txt 原始快照">
+        <div class="w98-dialog wide-dlg" role="dialog" aria-label="查看map.txt原始快照">
           <div class="w98-dlg-title">
             <span>记事本 — map.txt [只读快照]</span>
             <button type="button" class="w98-win-btn" data-m99-dlg="close">×</button>
@@ -1767,7 +1767,7 @@
           mState.dialogMode = null;
           renderInFrameDialog();
         } else if (act === "confirm_no") {
-          pushLog("尝试取消删除节点【林致远】……系统返回：权限不足（操作员 990417 已锁定）。", true);
+          pushLog("尝试取消删除节点【林致远】……系统返回：权限不足（操作员990417已锁定）。", true);
           mState.dialogMode = "delete_denied";
           renderInFrameDialog();
         } else if (act === "confirm_yes") {
@@ -2015,11 +2015,11 @@
     if (btnUnblockAll) {
       btnUnblockAll.addEventListener("click", () => {
         if (mState.anomalyMode) {
-          pushLog("操作被拦截：02:14 镜像处于只读覆写状态，无法手动解除施工封路，请执行 06:30 校验。", true);
+          pushLog("操作被拦截：02:14镜像处于只读覆写状态，无法手动解除施工封路，请执行06:30校验。", true);
           return;
         }
         mState.roads.forEach((r) => { r.blocked = false; });
-        pushLog("已解除全部手动施工封路，恢复 31 条道路全线通行。", false);
+        pushLog("已解除全部手动施工封路，恢复31条道路全线通行。", false);
         calculateRoute(false);
         renderRoadsManageList();
         renderStatusBar();
@@ -2121,7 +2121,7 @@
     bindCanvasEvents();
 
     // 初始加载默认路径：南大门 → 图书馆
-    pushLog("已挂载 302 机房 14 号机只读磁盘镜像（map.txt：16 节点 / 31 条道路）。", false);
+    pushLog("已挂载302机房14号机只读磁盘镜像（map.txt：16节点 / 31条道路）。", false);
     calculateRoute(false);
     syncAllUI();
     startMirrorLoop();
