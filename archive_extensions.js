@@ -1,9 +1,9 @@
 /* ==========================================================================
    镇魔司 · 东海署（0717 绝密专班）扩展功能模块
    包含：
-     1. 1978–2026 表里双轨编年总卷（chronicle）
-     2. 0717 封存纸质物证高写实扫描件图录（6 件纯前端 Canvas 实景仿真渲染）
-     3. 声谱与无线电证物鉴真台（Web Audio 安全响度合成 + 实时示波/瀑布声谱仪）
+     1. 1978–2026 表里双轨编年总卷（chronicle · 23 处关键节点）
+     2. 0717 封存纸质物证高写实扫描件图录（8 件纯前端 Canvas 实景仿真渲染）
+     3. 声谱与无线电证物鉴真台（4 组信道 · Web Audio 安全响度合成 + 实时示波/瀑布声谱仪）
      4. 东海夜间异常自查与《06:30 守夜处置指引》动态生成台
      5. 现实凌晨 02:00–04:00 低潮期静默监测彩蛋（含日间校验演练开关）
    纯静态零外部依赖 · 严守红头宣纸美学、零跳脸与镇魔司常驻蓝徽铁律
@@ -206,8 +206,65 @@
         evidence: "EV-2017-06"
       },
       {
-        year: "2026",
-        date: "2026 持续监测中",
+        year: "2018",
+        date: "2018-09-15",
+        era: "city",
+        pivot: "原图交接",
+        pivotClass: "g-jia",
+        surfaceAgency: "东海理工图书馆 · 保卫处",
+        surfaceTitle: "图书馆负一层旧建校基建图纸整理入库，原保卫科长办理退休交接",
+        surfaceDesc: "校方例行清理老旧基建蓝图库，对渗水潮湿的负一层书库增设抽湿设备。",
+        secretTitle: "周明德退前密交 1978 普鲁士蓝原图，实测 14 号港口西闸偏移 Δ+14.8m",
+        secretDesc: "周明德于退休前夜携 0717 沈砚秋重返图书馆负一层，交出 1978 原始双环测绘总图；比对证实自 2014 年起 990417 持续向明月湖拖偏外环节点，14 号港口西闸偏位 Δ+14.8m 逼近油库红线，交接现场骤冷至 4.1℃ / RH 99%。",
+        dossiers: ["ZMS-XUN-014"],
+        people: ["PER-LIA-01", "PER-TEC-01"],
+        evidence: "EV-2018-07"
+      },
+      {
+        year: "2020",
+        date: "2020-03-11",
+        era: "city",
+        pivot: "油库冷焊",
+        pivotClass: "g-bing",
+        surfaceAgency: "东海港务局 · 市应急局（东港封通〔2020〕0311）",
+        surfaceTitle: "东海港西区危化储罐外围老旧管网隐患排查，凌晨临时封港停航",
+        surfaceDesc: "港务与应急部门联合公告对西区废弃船坞及防汛闸口实施无明火封堵检修，确保油库安全。",
+        secretTitle: "14 号港口西闸干船坞零火花防爆攻坚：双人 0.5s 破壳穿核与冷焊永封",
+        secretDesc: "因距 12 万 m³ 原油储罐不足 95m 且 LEL 油气超标，严禁空军温压打击与明火电弧。防爆 UGV-02 以 2.0–8.0℃ 窄温窗热像锁定硬化盐壳内双核；韩骁与祁卫东换装低焰消音 QBZ-191 实施 0.5s 破壳—穿核协同，G-02 耳机进水险情由 QLG-10A 朱砂烟幕抢出 10 秒撤离窗，赵铁军随后以铜铍无火花锁具与液态 HgS 泡沫冷焊永封 14 号西闸。",
+        dossiers: ["ZMS-MAI-015"],
+        people: ["PER-FLD-A1", "PER-FLD-G1", "PER-TEC-02", "PER-CMD-04"]
+      },
+      {
+        year: "2021",
+        date: "2021-11-20",
+        era: "city",
+        pivot: "白昼停摆",
+        pivotClass: "g-jue",
+        surfaceAgency: "市通信管理局 · 公安交警（东通安明〔2021〕1120）",
+        surfaceTitle: "市政通信骨干网早间割接异常致中心大屏、地铁 PIDS 与导航短暂误显",
+        surfaceDesc: "官方声明早高峰 06:30–06:47 市政公共信息屏短暂错乱系时钟同步故障，已于 06:47 全面恢复。",
+        secretTitle: "连续 8,036 日的 06:30 校验首次停摆 17 分钟，熔断前 0.3s 异常快照外泄",
+        secretDesc: "1999 失踪案 22 周年清晨 06:30 校验首次挂死，白昼中心广场 LED、地铁 1 号线与早高峰导航全城锁红显形【岳泳馆】且气温骤跌 4.1℃；0717 物理熔断 302 保留监测铜缆硬压至 06:47 恢复，断缆前 0.3 秒一份核心异常拓扑快照外泄，全城自此筹备夜间导航降频管制。",
+        dossiers: ["ZMS-XUN-016"],
+        people: ["PER-CMD-01", "PER-TEC-01", "PER-CMD-04"]
+      },
+      {
+        year: "2025",
+        date: "2025-11-19",
+        era: "modern",
+        pivot: "哈希穿透",
+        pivotClass: "g-yi",
+        surfaceAgency: "市自然资源和规划局 · 通管局（东规导通〔2025〕1119）",
+        surfaceTitle: "全市试行每日 02:00–06:30 夜间导航低精度（±300m）电磁防干扰管制",
+        surfaceDesc: "对外宣称出于海港导航安全与夜间低空测绘演练需求，临时降低民用定位精度。",
+        secretTitle: "计算机系学生苏念拼出外环，1999 软盘与 2021 停摆快照 SHA-256 100% 吻合",
+        secretDesc: "苏念从开源数据反推出全市 16 处古闸闭合环，并自 1999 旧软盘提取出与 2021 停摆 0.3s 泄露快照 100% 吻合之哈希值；凌晨 02:14 其手机穿透全城 ±300m 模糊圈精准锁死宿舍床位 0.4m，并弹出 1999 风格警告“天亮前请勿编译此源码”。",
+        dossiers: ["ZMS-XUN-017"],
+        people: ["PER-LIA-03", "PER-TEC-01", "PER-CMD-04"]
+      },
+      {
+        year: "2025–2026",
+        date: "2025–2026 凌晨",
         era: "modern",
         pivot: "民用微观渗溢",
         pivotClass: "g-yi",
@@ -218,10 +275,81 @@
         secretDesc: "涵盖校园 9 宗与市区 6 宗实录（热水器 4.1℃ 倒灌、地铁 1 号线锁死 K12+558、干床手表 -12m、空客厅红外监控显示卧室门内第 2 台观看端、地库空新能源车后排 68kg 自扣安全带并同步次晨 07:30 导航），0717 持续死守 06:30 全局校验底线。",
         dossiers: ["ZMS-MIN-013"],
         people: ["PER-TEC-03", "PER-CMD-04"]
+      },
+      {
+        year: "2026",
+        date: "2026-03-14",
+        era: "modern",
+        pivot: "镜像觉醒",
+        pivotClass: "g-jue",
+        surfaceAgency: "东海理工后勤与信息中心",
+        surfaceTitle: "学生公寓凌晨局部空开跳闸断电检修，涉事学生配合安全核查",
+        surfaceDesc: "校方称寝室配电箱漏保误动作并例行排查违规电器，天亮前恢复供电。",
+        secretTitle: "离线重编译触发跨 27 年双向回写，定性「990417 电子镜像体」唤醒外环",
+        secretDesc: "苏念于飞行模式离线重编译 CampusNav.java 触发双向回写 302-14 号机并拦截 Ctrl+C；常量池解包出真林致远遗留回声，证实 27 年间改图者实为湖底拓印之「990417 电子镜像体」。镜像体借现代 JVM 唤醒外环诸闸（02/03/08/14 严守既封），0717 强断宿舍总闸保护问询苏念并提请一级响应。",
+        dossiers: ["ZMS-XUN-018"],
+        people: ["PER-LIA-03", "PER-TEC-01", "PER-CMD-01"]
+      },
+      {
+        year: "2026",
+        date: "2026-06-18",
+        era: "modern",
+        pivot: "多域联防",
+        pivotClass: "g-bing",
+        surfaceAgency: "防汛指挥部 · 海事局（东汛联演〔2026〕0618）",
+        surfaceTitle: "东海近海及防汛外环开展海陆空实弹联合演训，外围 5 公里净空净海",
+        surfaceDesc: "民航改道与海事 VTS 净海通告同步发布，对外通报凌晨演训圆满完成、无次生影响。",
+        secretTitle: "三阶段海陆空体系化联防斩断 01/15/16 闸与海底暗河，防汛光缆突发倒灌",
+        secretDesc: "完成 NOTAM/FSCL/VTS 净海后转入三阶段作战：EW 白噪压制 14s 遭 853Hz 借物理水脉刺穿；PHL-191 50km 外三仰角 MRSI 齐射 BRE-17Z 配合翼龙-2 4500m 俯拍同秒截断 01/15/16 闸；海军被动声呐浮标阵 LOFAR 谱锁定 -24m 暗河以朱砂深弹震塌。BDA 回稳 19.6℃ 瞬间，物理超压反将残余脉冲顺军地防汛光缆倒灌主城环网，第 16 号市区节点离线。",
+        dossiers: ["ZMS-MAI-019"],
+        people: ["PER-CMD-01", "PER-FLD-OP1", "PER-FLD-B1", "PER-TEC-01", "PER-CMD-04"]
+      },
+      {
+        year: "2026",
+        date: "2026-08-19",
+        era: "modern",
+        pivot: "湖底显碑",
+        pivotClass: "g-jue",
+        surfaceAgency: "东海市政务大数据中心（东数通〔2026〕0819）",
+        surfaceTitle: "市政核心光缆迁移及高温蓄水调度，明月湖景观区临时围挡清淤",
+        surfaceDesc: "对外宣称市政地理底座升级导致短时地图漂移，明月湖因汛后清淤放水暂时封闭环湖步道。",
+        secretTitle: "990417 启动全城地图编辑模式：余 12 闸离线、全城偏移 +47.4m、湖面暴跌 -11.6m",
+        secretDesc: "电子镜像体倒灌政务网后启动全城地图编辑模式，外环剩余 12 闸全部离线（02/03/08/14 既封孤岛岿然不动），全城路网向湖心收缩 +47.4m，明月湖水位暴跌 -11.6m 露出 1978 旧岳溪村青石桥墩与 -11.8m 基准碑。退而不休的周明德亮出 1999 原封条，0717 批复于 27 周年夜启封 302-14 号机。",
+        dossiers: ["ZMS-MAI-020"],
+        people: ["PER-LIA-01", "PER-CMD-01", "PER-FLD-A1", "PER-TEC-02", "PER-CMD-04"]
+      },
+      {
+        year: "2026",
+        date: "2026-11-19 深夜",
+        era: "modern",
+        pivot: "启封 302 机房",
+        pivotClass: "g-jue",
+        surfaceAgency: "东海理工教学楼 2 · 夜间断电封控",
+        surfaceTitle: "教学楼 2 三层老旧机房夜间线路改造，楼宇实行临时门禁管控",
+        surfaceDesc: "校内仅发布教学楼 2 深夜例行配电检修通知，未向师生开放三层通道。",
+        secretTitle: "27 周年夜启封 302-14 号机 0.00V 重燃，执行 ANCHOR_17_STATIC_LOCK 静态锚定",
+        secretDesc: "周明德亲手撕开 1999 原封条，0.00V 断电的 14 号 CRT 自行绿屏并与 990417 镜像体同屏争夺光标；02:14 苏念精准切入底层扇区 0x990417 解锁林致远 1999 补丁与遗留语音，顶着 4.1℃ 结霜按下回车执行静态锚定，CRT 收束熄屏，室温回升 16.4℃。",
+        dossiers: ["ZMS-XUN-021"],
+        people: ["PER-LIA-01", "PER-LIA-03", "PER-LIA-99", "PER-TEC-01"]
+      },
+      {
+        year: "2026",
+        date: "2026-11-20 06:30",
+        era: "modern",
+        pivot: "归档静默",
+        pivotClass: "g-jia",
+        surfaceAgency: "东海交通广播 FM 98.6 · 0717 归档结案",
+        surfaceTitle: "06:30 早间广播全面解除全城夜间导航降频管制，东海早高峰恢复如常",
+        surfaceDesc: "FM 98.6 播报夜间电磁防干扰试行期结束，全市导航定位、地铁 1 号线与明月湖生态水位全面恢复常态。",
+        secretTitle: "《东镇结字〔2026〕0717 号》永久静默归档，基准终端定格“主节点总数：17（正常）”",
+        secretDesc: "27 周年黎明 06:30 核验：全市 16 处古水闸全绿 18.8℃ / 路网偏移 0.00m / 50Hz 与 853Hz 归零，东海理工 CampusNav v2.4 蓝徽稳固；陆振海签发《东镇结字〔2026〕0717 号》解除一级战备转入永久静默观察。东海市基础地理基准终端平静写出：东海市主节点总数：17（状态：正常） / 欢迎来到东海市。",
+        dossiers: ["ZMS-YUAN-022"],
+        people: ["PER-CMD-01", "PER-CMD-04", "PER-LIA-01", "PER-LIA-03"],
+        evidence: "EV-2026-08"
       }
     ],
 
-    /* 6 件物理封存物证元数据（视觉原件由高写实 Canvas 引擎逐像素生成） */
+    /* 8 件物理封存物证元数据（视觉原件由高写实 Canvas 引擎逐像素生成） */
     artifacts: [
       {
         id: "EV-1999-01",
@@ -318,10 +446,42 @@
         ],
         width: 800,
         height: 580
+      },
+      {
+        id: "EV-2018-07",
+        code: "证物编号：0717-EV-2018-07",
+        title: "《1978 古岳溪盆地内外双环水文测绘总图（图书馆负一层红笔批注扫描件）》",
+        source: "东海理工图书馆负一层旧基建档案室 · 2018-09-15 周明德移交 0717 原图",
+        medium: "1978 氨熏普鲁士蓝晒图 · 2018 朱红油性笔偏位实测标注 · 冷凝潮痕",
+        dossierId: "ZMS-XUN-014",
+        clueHint: "图幅右翼红圈标注 14 号港口西闸实测偏位 Δ+14.8m，距原油储罐不足 95m 并注明“严禁温压”。",
+        forensics: [
+          "蓝图溯源：1978 年建校同步晒制之 A1 幅面普鲁士蓝双环工程总图，详标明月湖中心 (558,456) 与外环 16 处古水闸原始方位坐标。",
+          "偏位实勘：2018-09-15 交接当夜由周明德与沈砚秋现场叠加 2014–2018 声纳漂移线，实证 14 号港口西闸偏位达 Δ+14.8m，直接促成 2020 干船坞零火花冷焊封闸（DH-200311）。",
+          "环境残迹：图纸右下角留存交接当夜地下室骤冷 4.1℃ / RH 99% 产生之东墙渗水波纹印痕。"
+        ],
+        width: 820,
+        height: 580
+      },
+      {
+        id: "EV-2026-08",
+        code: "证物编号：0717-EV-2026-08",
+        title: "《镇魔司东海署静态锚定结案归档批复》（东镇结字〔2026〕0717 号原件影印）",
+        source: "0717 指挥总控机要档案室 · 份号 0001 永久归档原件",
+        medium: "A4 机要红头宣纸公文 · 双孔装订 · 陆振海亲笔签批与镇魔司结案朱印",
+        dossierId: "ZMS-YUAN-022",
+        clueHint: "正文载明静态锚定指令 ANCHOR_17_STATIC_LOCK 及基准终端回执“东海市主节点总数：17（状态：正常）”。",
+        forensics: [
+          "归档核验：2026-11-20 06:35 由陆振海署长在确认 FM 98.6 解除管制、全市 16 闸全绿 18.8℃ 与 0.00m 偏移归零后亲笔签发，标志东海署解除一级战备转入永久静默观察。",
+          "底层记录：文末完整抄录东海市基础地理基准终端 06:35:00 回执原文——未强删第 17 节点，而是以只读锁将其永久静默钉死。",
+          "印章特征：镇魔司东海署圆形朱印饱满清晰，无 2016 深夜急盖缺墨现象，系二十七年来首份平静落印之总卷结案文书。"
+        ],
+        width: 720,
+        height: 920
       }
     ],
 
-    /* 3 组双踪示波器调频锁相 × 真实国际摩斯密码解调样本（解出即「玖 · 口令检索」真口令） */
+    /* 4 组双踪示波器调频锁相 × 真实国际摩斯密码解调样本（解出即「玖 · 口令检索」真口令） */
     audioSamples: [
       {
         id: "AUD-171029",
@@ -373,6 +533,23 @@
         initPhase: 4.80,
         morsePlain: "DH091203",
         dossierId: "ZMS-ZHENG-003"
+      },
+      {
+        id: "AUD-261119",
+        code: "信道 D · 2026 302机房底层回波",
+        title: "2026-11-19 教学楼 2 · 302-14 号机 0x990417 隐藏扇区静态锚定回波切片",
+        meta: "采集时间：2026-11-20 02:49 ｜ 来源：302 机房 14 号机 0.00V 自启读取磁道 ｜ 关联卷宗：东镇档·讯-021",
+        brief: "该段信号采自 27 周年夜启封 14 号 CRT 后触发 0x990417 底层扇区瞬间。调谐下方【载波频率】【信号振幅】【相位偏移】锁合琥珀参考波（≥ 88%），即可解调出真林致远 1999 补丁之静态锚定核心口令。",
+        targetFreq: 6.1,
+        targetAmp: 0.72,
+        targetPhase: 3.55,
+        harmonicRatio: 0.28,
+        harmonicMult: 2.0,
+        initFreq: 3.1,
+        initAmp: 0.44,
+        initPhase: 1.05,
+        morsePlain: "ANCHOR17",
+        dossierId: "ZMS-XUN-021"
       }
     ],
 
@@ -407,7 +584,8 @@
           { id: "d_ev", label: "车辆全锁停放地库却报 50Hz 充电反送电、空后排承重占位或安全带自行扣紧", weight: 3 },
           { id: "d_broadcast", label: "电视或调频 FM 95.6 直播骤断，插播外环水闸开启或黑屏提示“不要关闭电视机”", weight: 4 },
           { id: "d_access", label: "门禁/轨交/消费记录出现「连续入内无外出」、-0.00 元账单或无法取消的订单/派单", weight: 3 },
-          { id: "d_watch", label: "家用监控显示空屋有人形追踪、卧室门内存在第 2 台观看端，或飞行模式仍收备忘录", weight: 3 }
+          { id: "d_watch", label: "家用监控显示空屋有人形追踪、卧室门内存在第 2 台观看端，或飞行模式仍收备忘录", weight: 3 },
+          { id: "d_stall", label: "白昼早高峰公共大屏/地铁吊屏突现未登记地标，或离线编译旧源码遭跨网回写", weight: 4 }
         ]
       }
     ]
@@ -1510,6 +1688,313 @@
       drawPaperCrease(ctx, 40, 294, 740, 298, 0.14);
 
       compositeOnScannerBed(canvas, sh, 0.7, false);
+      return;
+    }
+
+    if (artifactId === "EV-2018-07") {
+      // 7) 《1978 古岳溪盆地内外双环水文测绘总图（图书馆负一层红笔批注扫描件）》—— 普鲁士蓝晒图
+      const { canvas: sh, ctx, rng } = createAgedPaperSheet(780, 540, {
+        seed: 20180915, baseColor: "#173c66", edgeColor: "#0e2644", fibers: 180
+      });
+
+      // 蓝图外框与晒图白线网格
+      ctx.strokeStyle = "rgba(218, 238, 255, 0.75)";
+      ctx.lineWidth = 2.0;
+      ctx.strokeRect(18, 18, 744, 504);
+      ctx.lineWidth = 0.8;
+      ctx.strokeRect(24, 24, 732, 492);
+
+      ctx.strokeStyle = "rgba(186, 222, 252, 0.14)";
+      ctx.lineWidth = 0.8;
+      for (let x = 60; x < 756; x += 36) {
+        ctx.beginPath();
+        ctx.moveTo(x, 24);
+        ctx.lineTo(x, 516);
+        ctx.stroke();
+      }
+      for (let y = 60; y < 516; y += 36) {
+        ctx.beginPath();
+        ctx.moveTo(24, y);
+        ctx.lineTo(756, y);
+        ctx.stroke();
+      }
+
+      // 标题图眉
+      ctx.fillStyle = "rgba(235, 246, 255, 0.92)";
+      ctx.font = 'bold 18px "SimSun", serif';
+      ctx.textAlign = "left";
+      ctx.fillText("东海市古岳溪盆地「内外双环」水文测绘总图（1978 建校基建归档原晒）", 38, 52);
+      ctx.font = '11.5px "Consolas", monospace';
+      ctx.fillStyle = "rgba(202, 228, 252, 0.82)";
+      ctx.fillText("SCALE 1:25000  |  DATUM: MINGYUE LAKE (558,456)  |  REF: DH-1978-ARCH-B1", 38, 72);
+
+      // 双环水文拓扑蓝图主体（偏左中，右侧留图签与红笔批注）
+      const cx = 316, cy = 286;
+      [54, 118, 178].forEach((r, idx) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 2 ? "rgba(225, 242, 255, 0.72)" : "rgba(195, 226, 252, 0.38)";
+        ctx.lineWidth = idx === 2 ? 1.6 : 1.0;
+        if (idx === 1) ctx.setLineDash([5, 5]);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 十字方位轴
+      ctx.strokeStyle = "rgba(205, 232, 255, 0.35)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(cx - 204, cy);
+      ctx.lineTo(cx + 204, cy);
+      ctx.moveTo(cx, cy - 196);
+      ctx.lineTo(cx, cy + 196);
+      ctx.stroke();
+
+      // 明月湖中心与 16 处外环古水闸坐标点
+      ctx.fillStyle = "rgba(180, 220, 255, 0.20)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, 44, 28, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(235, 246, 255, 0.85)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.fillStyle = "#eaf5ff";
+      ctx.font = 'bold 11.5px "SimSun", serif';
+      ctx.textAlign = "center";
+      ctx.fillText("明月湖总阀", cx, cy - 3);
+      ctx.font = '10px "Consolas", monospace';
+      ctx.fillText("(558,456)", cx, cy + 11);
+
+      const sealedSet = new Set([2, 3, 8]);
+      for (let i = 1; i <= 16; i++) {
+        const deg = (i - 1) * 22.5;
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const px = cx + Math.cos(rad) * 178;
+        const py = cy + Math.sin(rad) * 178;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(rad) * 54, cy + Math.sin(rad) * 54);
+        ctx.lineTo(px, py);
+        ctx.strokeStyle = "rgba(190, 224, 252, 0.24)";
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(px, py, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#123257";
+        ctx.fill();
+        ctx.strokeStyle = i === 14 ? "#ff6b6b" : "rgba(230, 244, 255, 0.88)";
+        ctx.lineWidth = i === 14 ? 2.2 : 1.3;
+        ctx.stroke();
+
+        ctx.fillStyle = i === 14 ? "#ffd0d0" : "#eaf5ff";
+        ctx.font = 'bold 9px "Consolas", monospace';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(i).padStart(2, "0"), px, py + 0.5);
+
+        if (sealedSet.has(i)) {
+          ctx.strokeStyle = "rgba(255, 198, 120, 0.85)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(px - 9, py - 9);
+          ctx.lineTo(px + 9, py + 9);
+          ctx.stroke();
+        }
+      }
+      ctx.textBaseline = "alphabetic";
+
+      // 2018 朱红油性笔批注：重点圈出 14 号港口西闸（deg = 13*22.5 = 292.5° -> 西北偏西）并标 Δ+14.8m 偏移矢量
+      const rad14 = ((13 * 22.5 - 90) * Math.PI) / 180;
+      const p14x = cx + Math.cos(rad14) * 178;
+      const p14y = cy + Math.sin(rad14) * 178;
+      ctx.save();
+      ctx.strokeStyle = "#e03838";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.ellipse(p14x, p14y, 20, 17, 0.25, 0, Math.PI * 2);
+      ctx.stroke();
+      // 向心偏移箭头
+      ctx.beginPath();
+      ctx.moveTo(p14x + 12, p14y + 5);
+      ctx.lineTo(p14x + 58, p14y + 24);
+      ctx.stroke();
+      ctx.fillStyle = "#ff7676";
+      ctx.font = 'bold 12px "Consolas", monospace';
+      ctx.textAlign = "left";
+      ctx.fillText("Δ+14.8m → 湖心", p14x - 74, p14y - 24);
+      ctx.restore();
+
+      // 右侧晒图工程图签与 2018-09-15 红笔手写核勘栏
+      ctx.strokeStyle = "rgba(220, 238, 255, 0.72)";
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(528, 92, 214, 398);
+      ctx.beginPath();
+      ctx.moveTo(528, 126);
+      ctx.lineTo(742, 126);
+      ctx.moveTo(528, 356);
+      ctx.lineTo(742, 356);
+      ctx.stroke();
+
+      ctx.fillStyle = "#eaf5ff";
+      ctx.font = 'bold 14px "SimSun", serif';
+      ctx.textAlign = "center";
+      ctx.fillText("2018-09-15 实勘叠加批注", 635, 114);
+
+      drawHandwrittenWrapped(ctx,
+        "1. 核对 1978 原桩位：自 2014 年起 990417 持续拖偏外环各闸，14 号港口西闸已向明月湖内收 Δ+14.8m！\n2. 14 号干船坞紧邻 12 万方原油储罐（<95m），严禁动用温压与明火！须转零火花防爆冷焊！\n3. 负一层东墙 4.1℃ 渗水，原图移交 0717 沈砚秋。",
+        538, 150, 194, 22,
+        { family: "pen", size: 17.5, color: "#ff9b8a", panic: 0.24, tight: 0.89 },
+        rng
+      );
+
+      // 底部工程制式图签
+      ctx.fillStyle = "rgba(218, 238, 255, 0.88)";
+      ctx.font = '12px "SimSun", serif';
+      ctx.textAlign = "left";
+      ctx.fillText("移交人：周明德（退休前夜）", 540, 382);
+      ctx.fillText("接管人：沈砚秋（0717-TEC-01）", 540, 404);
+      ctx.fillText("日期：2018.09.15 23:40", 540, 426);
+      drawHandwrittenLine(ctx, "周明德 2018.9.15", 548, 468, {
+        family: "sign", size: 22, color: "#ffe1c4", panic: 0.14, tight: 0.92
+      }, rng);
+
+      drawWaterStain(ctx, 680, 488, 62, 42, rng, "rgba(180, 225, 255, 0.14)");
+      drawPaperCrease(ctx, 390, 18, 388, 522, 0.18);
+      drawPaperCrease(ctx, 18, 270, 762, 272, 0.16);
+      drawRectEvidenceStamp(ctx, 36, 456, 162, 42, "0717 绝密移交", "DH-180915", rng, -0.04);
+
+      compositeOnScannerBed(canvas, sh, -0.5, false);
+      return;
+    }
+
+    if (artifactId === "EV-2026-08") {
+      // 8) 《镇魔司东海署静态锚定结案归档文件》（东镇结字〔2026〕0717 号原件影印）
+      const { canvas: sh, ctx, rng } = createAgedPaperSheet(660, 860, {
+        seed: 20261120, baseColor: "#f7f3e8", edgeColor: "#e9e2d0", fibers: 150
+      });
+
+      [250, 570].forEach((py) => {
+        ctx.fillStyle = "#2b2926";
+        ctx.beginPath();
+        ctx.arc(28, py, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(110, 96, 74, 0.45)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      });
+
+      ctx.fillStyle = "#1c1e22";
+      ctx.font = 'bold 14px "FangSong", "SimSun", serif';
+      ctx.textAlign = "left";
+      ctx.fillText("份  号：0001", 66, 54);
+      ctx.fillStyle = "#b81d1d";
+      ctx.fillText("密  级：绝密 ★ 永久归档", 66, 76);
+      ctx.fillStyle = "#1e3a5f";
+      ctx.fillText("状  态：静态锚定 · 蓝态静默", 66, 98);
+
+      ctx.fillStyle = "#bd1e1e";
+      ctx.textAlign = "center";
+      ctx.font = '900 34px "SimSun", "Songti SC", serif';
+      ctx.fillText("镇 魔 司 · 东 海 署 文 件", 346, 148);
+
+      ctx.fillStyle = "#202226";
+      ctx.font = '15px "FangSong", "SimSun", serif';
+      ctx.fillText("东镇结字〔2026〕0717 号", 346, 184);
+
+      ctx.strokeStyle = "#bd1e1e";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(66, 202);
+      ctx.lineTo(328, 202);
+      ctx.moveTo(364, 202);
+      ctx.lineTo(612, 202);
+      ctx.stroke();
+      ctx.fillStyle = "#bd1e1e";
+      ctx.font = "18px serif";
+      ctx.fillText("★", 346, 208);
+
+      ctx.fillStyle = "#15171a";
+      ctx.font = 'bold 19px "SimSun", "Songti SC", serif';
+      ctx.fillText("关于古岳溪盆地完成「ANCHOR_17」静态锚定", 346, 248);
+      ctx.fillText("及东海署转入永久静默观察之结案归档批复", 346, 276);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#222428";
+      const paras = [
+        "本署指挥总控、外勤各队、电子取证与工程医学序列：",
+        "    2026 年 11 月 19 日深夜，经批准启封东海理工 302 机房 14 号",
+        "终端，成功解封林致远 1999 底层扇区 0x990417 补丁并执行静态锚",
+        "定（ANCHOR_17_STATIC_LOCK）。11 月 20 日 06:30 核验结果如下：",
+        "    一、全城水文与路网归稳：外环 16 处古水闸水温全绿 18.8℃、",
+        "路网偏移归零（0.00m）、50Hz/853Hz 谐波静默；02/03/14 永封闸",
+        "与 01/08/15/16 清除段阻断完好，明月湖生态水位回稳。",
+        "    二、市民口径平复：FM 98.6 已于 06:30 全面解除夜间导航降频",
+        "管制，东海理工 CampusNav v2.4 校徽稳固蓝态，市民零惊扰。",
+        "    三、署务降级静默：即日起解除《东海特情一级响应》战备，",
+        "保留十六闸声纳与屏蔽值守编制，全署转入永久静默观察序列。"
+      ];
+      let py = 314;
+      paras.forEach((ln, i) => {
+        ctx.font = '15.2px "FangSong", "SimSun", serif';
+        ctx.fillText(ln, 66, py);
+        py += i === 0 || i === 3 || i === 6 || i === 8 ? 28 : 23;
+      });
+
+      // 东海市基础地理基准终端回执框
+      ctx.fillStyle = "rgba(22, 42, 68, 0.06)";
+      ctx.fillRect(68, 594, 542, 72);
+      ctx.strokeStyle = "#1e3a5f";
+      ctx.lineWidth = 1.2;
+      ctx.strokeRect(68, 594, 542, 72);
+      ctx.fillStyle = "#1b365d";
+      ctx.font = 'bold 12.5px "Consolas", monospace';
+      ctx.fillText("[DONGHAI MUNICIPAL DATUM TERMINAL // 2026-11-20 06:35:00]", 82, 616);
+      ctx.fillStyle = "#182436";
+      ctx.font = 'bold 14.5px "SimSun", serif';
+      ctx.fillText("东海市主节点总数：17（状态：正常）  ｜  欢迎来到东海市。", 82, 646);
+
+      // 陆振海钢笔签批
+      drawHandwrittenLine(ctx, "核准归档，保留静默值守。", 82, 706, {
+        family: "sign", size: 26, color: "#173566", panic: 0.08, tight: 0.93
+      }, rng);
+      drawHandwrittenLine(ctx, "陆振海 2026.11.20 06:35", 108, 740, {
+        family: "sign", size: 25, color: "#173566", panic: 0.08, tight: 0.94
+      }, rng);
+
+      ctx.fillStyle = "#222428";
+      ctx.textAlign = "right";
+      ctx.font = '15.5px "FangSong", "SimSun", serif';
+      ctx.fillText("镇魔司 · 东海署（0717 绝密专班）", 602, 706);
+      ctx.fillText("二〇二六年十一月二十日", 580, 734);
+
+      drawOfficialRedStamp(ctx, 502, 700, 60, "镇魔司东海署印", "0717 结案", rng, -0.06);
+
+      // 经典中式公文底部双横线版记
+      ctx.strokeStyle = "#222428";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(66, 782);
+      ctx.lineTo(612, 782);
+      ctx.moveTo(66, 832);
+      ctx.lineTo(612, 832);
+      ctx.stroke();
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.moveTo(66, 807);
+      ctx.lineTo(612, 807);
+      ctx.stroke();
+
+      ctx.fillStyle = "#33363c";
+      ctx.font = '12.5px "FangSong", "SimSun", serif';
+      ctx.textAlign = "left";
+      ctx.fillText("归档密号：ANCHOR_17_STATIC_LOCK ｜ 见证留档：周明德、沈砚秋、苏念。", 70, 799);
+      ctx.fillText("镇魔司东海署机要档案室", 70, 824);
+      ctx.textAlign = "right";
+      ctx.fillText("2026年11月20日印发（永久封存）", 608, 824);
+
+      drawPaperCrease(ctx, 10, 430, 650, 430, 0.11);
+      compositeOnScannerBed(canvas, sh, 0.35, false);
     }
   }
 
@@ -2436,20 +2921,26 @@
 
     let grade = "蛰伏 · 甲（低风险预警）";
     let gradeCls = "g-jia";
-    if (score >= 12 || ids.has("p_342c") || ids.has("d_broadcast")) {
+    if (score >= 12 || ids.has("p_342c") || ids.has("d_broadcast") || ids.has("d_stall")) {
       grade = "溃压 · 丙（高危接触 · 即刻避险）";
       gradeCls = "g-bing";
     } else if (score >= 6) {
       grade = "渗溢 · 乙（明确渗溢 · 严守守夜规程）";
       gradeCls = "g-yi";
     }
-    if (score >= 16 && ids.has("t_0204") && (ids.has("d_nav") || ids.has("d_broadcast"))) {
+    if (score >= 16 && ids.has("t_0204") && (ids.has("d_nav") || ids.has("d_broadcast") || ids.has("d_stall"))) {
       grade = "失锚 · 绝（极高危算法锁定 · 绝对静默）";
       gradeCls = "g-jue";
     }
 
     const directives = [];
     const refs = new Set();
+
+    if (ids.has("d_stall")) {
+      directives.push("【白昼屏显停摆与旧源码回写处置】若早高峰公共大屏/地铁吊屏突现【岳泳馆】，立即远离大屏与低洼地铁口，切勿跟屏换乘；若于个人电脑离线编译涉密旧源码遭跨网回写或拦截中断，切忌尝试删行覆盖，须直接物理断电并上报校内信息安全值班通道。");
+      refs.add("ZMS-XUN-016");
+      refs.add("ZMS-XUN-018");
+    }
 
     if (ids.has("d_nav") || ids.has("e_viaduct")) {
       directives.push("【行车与导航处置】彻底无视手机及车机红框语音与“施工封路”指引，严禁点击“重新规划路线”；立刻开启双闪灯、挂物理倒档（R 档）稳速倒退脱离浓雾与负高程路段。");
